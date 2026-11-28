@@ -359,7 +359,7 @@ dependencies = [
 [[package]]
 name = "br-llm-clients-common-call"
 version = "0.3.0"
-source = "git+https://github.com/BotResources/br-llm-clients-rs?branch=feat%2Fobserved-calls#dcec6463a7ef2268b621fa55087e6719dcb2a90d"
+source = "git+https://github.com/BotResources/br-llm-clients-rs?tag=br-llm-clients-common-call%2Fv0.3.0#5134f9ecdc1ab2367414b264ebe2c5deb16629cb"
 dependencies = [
  "br-llm-clients-common-http",
  "br-llm-clients-common-sse",
