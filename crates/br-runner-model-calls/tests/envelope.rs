@@ -323,6 +323,30 @@ async fn the_envelope_is_a_shared_client_with_the_settings_and_endpoint_of_the_w
 }
 
 #[tokio::test]
+async fn the_envelope_gives_the_capabilities_of_the_wrapped_client() {
+    let recorder = ModelCallRecorder::new(
+        unreachable_fabric().await,
+        TestCommand::new(),
+        slow_settings(),
+    );
+    let wrapped = Arc::new(test_client("http://127.0.0.1:9/v1/"));
+    let metered = recorder.wrap(wrapped.clone(), context());
+    let expected = support::distinct_capabilities();
+    assert_eq!(wrapped.capabilities(), expected);
+    assert_eq!(metered.capabilities(), expected);
+    assert_ne!(
+        metered.capabilities(),
+        br_llm_clients_core::Capabilities::everything()
+    );
+    assert_ne!(
+        metered.capabilities(),
+        br_llm_clients_core::Capabilities::nothing()
+    );
+    let shared: Arc<dyn Client> = Arc::new(metered);
+    assert_eq!(shared.capabilities(), expected);
+}
+
+#[tokio::test]
 async fn flush_with_nothing_in_flight_returns_zero_at_once() {
     let recorder = ModelCallRecorder::new(
         unreachable_fabric().await,

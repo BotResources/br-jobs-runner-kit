@@ -1,13 +1,13 @@
 [package]
 name = "br-runner-model-calls"
-version = "0.1.0"
+version = "0.2.0"
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "An envelope around any observed LLM client of a runner: one model call record per call, published on the bus as the command of a consuming service, never blocking and never failing the call"
 
 [dependencies]
-br-llm-clients-common-call = { git = "https://github.com/BotResources/br-llm-clients-rs", package = "br-llm-clients-common-call", tag = "br-llm-clients-common-call/v0.3.0", version = "0.3.0" }
+br-llm-clients-common-call = { git = "https://github.com/BotResources/br-llm-clients-rs", package = "br-llm-clients-common-call", tag = "br-llm-clients-common-call/v0.3.0", version = "0.4.0" }
 br-llm-clients-core.workspace = true
 br-llm-messages.workspace = true
 br-util-nats-fabric.workspace = true

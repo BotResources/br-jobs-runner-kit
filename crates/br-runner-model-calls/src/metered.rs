@@ -3,7 +3,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Instant;
 
 use br_llm_clients_core::{
-    BoxFuture, CallOutcome, Client, ClientRequest, ClientSettings, StreamSink,
+    BoxFuture, CallOutcome, Capabilities, Client, ClientRequest, ClientSettings, StreamSink,
 };
 use br_llm_messages::{DeltaOp, ModelName, ResponseDelta, Usage};
 use uuid::Uuid;
@@ -77,6 +77,10 @@ impl Client for MeteredClient {
 
     fn settings(&self) -> &ClientSettings {
         self.client.settings()
+    }
+
+    fn capabilities(&self) -> Capabilities {
+        self.client.capabilities()
     }
 }
 
