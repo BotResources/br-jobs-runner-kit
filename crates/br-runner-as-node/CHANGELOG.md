@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+The library builds on `br-runner-jobs-client` 0.2.0, so a runner that uses it holds one copy of `br-agentic-contract` 0.4.0. No change of the public surface or of the behaviour.
+
+### Changed
+
+- The dependency on `br-runner-jobs-client` is 0.2.0 (per-crate pin), also in the dev-dependencies. New test `tests/contract_pin.rs` checks the pin and that the dependency graph holds one copy of `br-agentic-contract` and of `br-llm-clients-core`.
+
 ## 0.3.1
 
 Released 2026-11-24.
