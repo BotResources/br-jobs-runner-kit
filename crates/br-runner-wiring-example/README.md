@@ -13,6 +13,12 @@ The node lists the unread mail, writes it as an input turn to the thread, marks 
 
 `cargo run -p br-runner-wiring-example --example end_to_end` runs both variants. `cargo test -p br-runner-wiring-example` proves: a mail is marked read in jobs only after the thread entry is stored, a mail stays unread while the thread write is not taken, a mail stays unread when the store fails, and the toolkit drives the run.
 
+## Compaction
+
+`src/compaction` wires a ReAct node of `br-agentic-nodes` on the harness of `br-agentic-harness`, the way a runner wires it: the harness client adapter around the model client (`Harness::client`), the harness incoming adapter as the node's incoming port (no mail port: it serves compaction only), the run opened with a `CompactionPolicy` and closed for its reports, and the compaction order call (`CompactionOrderCall::compact`). The model client is the mock of `br-llm-clients-mock`, built with or without the native compaction capability. The thread is served to the reads of the Threads adapter from a conversation built with `br-llm-messages`; the writes are read back from the Threads test double.
+
+`cargo test -p br-runner-wiring-example --test compaction` proves: an order makes one summary call and stores the Compaction entry in a new AI turn closed Completed, and no node runs; an empty thread is not compacted; a threshold crossed after a tool round compacts at the boundary, and the next request starts at the checkpoint; a threshold crossed by a final answer stores the entry in a new input turn and starts no new pass; a client that declares native compaction gets a native request, one that does not gets a text request with tool calls forbidden; a summary answer that is a tool call or is cut by the output limit is not made, and the reply goes on with no second summary call; a run with no policy, or no threshold, behaves as before; a keep other than zero is refused at open.
+
 ## Pins
 
 | Crate | Tag |

@@ -260,6 +260,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "br-agentic-nodes"
+version = "0.5.0"
+dependencies = [
+ "br-agentic-contract 0.4.0",
+ "br-graph-contract",
+ "br-llm-clients-core 0.6.0",
+ "br-llm-messages",
+ "futures-util",
+ "serde",
+ "thiserror",
+ "tokio",
+ "uuid",
+]
+
+[[package]]
 name = "br-core-auth"
 version = "0.1.0"
 source = "git+https://github.com/BotResources/br-rust-common?tag=br-core-auth%2Fv0.1.0#7f028db1498ded2b3c5469bb2baa8e52597100b8"
@@ -423,6 +438,15 @@ dependencies = [
  "serde_json",
  "thiserror",
  "uuid",
+]
+
+[[package]]
+name = "br-llm-clients-mock"
+version = "0.7.0"
+dependencies = [
+ "br-llm-clients-core 0.6.0",
+ "br-llm-messages",
+ "thiserror",
 ]
 
 [[package]]
@@ -649,14 +673,18 @@ dependencies = [
  "br-agentic-contract 0.4.0",
  "br-agentic-harness",
  "br-agentic-harness-contract 0.3.0",
+ "br-agentic-nodes",
  "br-core-auth",
  "br-graph-contract",
+ "br-llm-clients-core 0.6.0",
+ "br-llm-clients-mock",
  "br-llm-messages",
  "br-runner-jobs 0.5.0",
  "br-runner-jobs-client",
  "br-runner-threads",
  "br-runner-toolkit",
  "contract-jobs 0.8.0",
+ "contract-threads",
  "serde",
  "serde_json",
  "tokio",
@@ -3720,7 +3748,3 @@ dependencies = [
  "cc",
  "pkg-config",
 ]
-
-[[patch.unused]]
-name = "br-agentic-nodes"
-version = "0.5.0"

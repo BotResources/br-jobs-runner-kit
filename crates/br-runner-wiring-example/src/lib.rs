@@ -1,3 +1,4 @@
+pub mod compaction;
 mod fields;
 mod gate;
 mod graph;
