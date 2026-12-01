@@ -6,8 +6,8 @@ use crate::support::*;
 
 async fn runs_as_before(policy: Option<CompactionPolicy>) -> Res {
     let rig = asked(model_client(false)?).await?;
-    rig.model.push_reply(tool_call(2000)?);
-    rig.model.push_reply(text(FINAL, 2000)?);
+    rig.model.push_reply(tool_call(100)?);
+    rig.model.push_reply(text(FINAL, 200)?);
     rig.open(policy).await?;
 
     let answer = rig.run().await?;

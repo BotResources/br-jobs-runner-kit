@@ -15,7 +15,7 @@ pub const ASK: &str = "marker-ask: write the quarterly report";
 pub const BASE: &str = "Summarize the conversation. Quote the pending human request word for word, then the work that remains.";
 pub const SUMMARY: &str = "The human asked for the quarterly report. The lookup gave 42.";
 pub const FINAL: &str = "The quarterly report: 42.";
-pub const THRESHOLD: u64 = 1000;
+pub const THRESHOLD: u64 = 50;
 
 pub fn instructions() -> Result<Instructions, Failure> {
     Ok(Instructions::new(BASE)?)

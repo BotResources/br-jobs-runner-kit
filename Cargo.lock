@@ -229,23 +229,13 @@ name = "br-agentic-harness"
 version = "0.3.0"
 dependencies = [
  "br-agentic-contract 0.4.0",
- "br-agentic-harness-contract 0.3.0",
+ "br-agentic-harness-contract",
  "br-graph-contract",
  "br-llm-clients-core 0.6.0",
  "br-llm-messages",
  "serde",
  "tokio",
  "uuid",
-]
-
-[[package]]
-name = "br-agentic-harness-contract"
-version = "0.1.0"
-source = "git+https://github.com/BotResources/br-llm-graph-rs?tag=br-agentic-harness-contract%2Fv0.1.0#c396988efe540070223e1b91d4f2cc39cf798c2f"
-dependencies = [
- "br-agentic-contract 0.3.0",
- "br-llm-messages",
- "thiserror",
 ]
 
 [[package]]
@@ -397,7 +387,6 @@ dependencies = [
 [[package]]
 name = "br-llm-clients-common-http"
 version = "0.2.0"
-source = "git+https://github.com/BotResources/br-llm-clients-rs?tag=br-llm-clients-common-http%2Fv0.2.0#f16adaef1d12be8e0b33117e1deedef0f73bd282"
 dependencies = [
  "bytes",
  "h2",
@@ -416,7 +405,6 @@ dependencies = [
 [[package]]
 name = "br-llm-clients-common-sse"
 version = "0.1.0"
-source = "git+https://github.com/BotResources/br-llm-clients-rs?tag=br-llm-clients-common-sse%2Fv0.1.0#474999b432f09ced4baa49a07b248e935fdfaf72"
 
 [[package]]
 name = "br-llm-clients-core"
@@ -464,7 +452,7 @@ version = "0.3.1"
 dependencies = [
  "br-core-auth",
  "br-graph-contract",
- "br-runner-jobs-client",
+ "br-runner-jobs-client 0.1.1",
  "futures",
  "serde",
  "serde_json",
@@ -475,13 +463,13 @@ dependencies = [
 
 [[package]]
 name = "br-runner-as-tool"
-version = "0.3.2"
+version = "0.4.0"
 dependencies = [
  "br-agentic-contract 0.4.0",
  "br-graph-contract",
  "br-llm-clients-core 0.6.0",
  "br-llm-messages",
- "br-runner-jobs-client",
+ "br-runner-jobs-client 0.2.0",
  "futures",
  "serde_json",
  "thiserror",
@@ -514,26 +502,13 @@ dependencies = [
 
 [[package]]
 name = "br-runner-jobs"
-version = "0.4.0"
-source = "git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs%2Fv0.4.0#06532e278363b309dfd14c5696ae57b2ca46db66"
-dependencies = [
- "br-agentic-contract 0.3.0",
- "br-agentic-harness-contract 0.1.0",
- "br-llm-messages",
- "br-runner-jobs-client",
- "futures",
- "uuid",
-]
-
-[[package]]
-name = "br-runner-jobs"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "br-agentic-contract 0.4.0",
- "br-agentic-harness-contract 0.3.0",
+ "br-agentic-harness-contract",
  "br-core-auth",
  "br-llm-messages",
- "br-runner-jobs-client",
+ "br-runner-jobs-client 0.2.0",
  "chrono",
  "contract-jobs 0.8.0",
  "futures",
@@ -546,13 +521,35 @@ dependencies = [
 [[package]]
 name = "br-runner-jobs-client"
 version = "0.1.1"
+source = "git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs-client%2Fv0.1.1#5103059870664c893f3c006151f42b667f2c37f3"
+dependencies = [
+ "async-nats",
+ "br-agentic-contract 0.3.0",
+ "br-core-auth",
+ "br-core-kernel",
+ "br-runner-connection",
+ "br-util-nats-fabric",
+ "chrono",
+ "contract-jobs 0.8.0",
+ "futures",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tokio-util",
+ "uuid",
+]
+
+[[package]]
+name = "br-runner-jobs-client"
+version = "0.2.0"
 dependencies = [
  "async-nats",
  "br-agentic-contract 0.4.0",
  "br-core-auth",
  "br-core-kernel",
  "br-runner-connection",
- "br-runner-jobs-client",
+ "br-runner-jobs-client 0.2.0",
  "br-util-nats-fabric",
  "chrono",
  "contract-jobs 0.8.0",
@@ -567,7 +564,7 @@ dependencies = [
 
 [[package]]
 name = "br-runner-model-calls"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "async-nats",
  "br-core-kernel",
@@ -589,9 +586,9 @@ dependencies = [
 
 [[package]]
 name = "br-runner-sandbox"
-version = "0.1.3"
+version = "0.2.0"
 dependencies = [
- "br-agentic-harness-contract 0.3.0",
+ "br-agentic-harness-contract",
  "bytes",
  "chrono",
  "futures",
@@ -615,11 +612,11 @@ dependencies = [
 
 [[package]]
 name = "br-runner-threads"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "async-nats",
  "br-agentic-contract 0.4.0",
- "br-agentic-harness-contract 0.3.0",
+ "br-agentic-harness-contract",
  "br-core-events",
  "br-core-integration",
  "br-core-kernel",
@@ -639,7 +636,7 @@ dependencies = [
 
 [[package]]
 name = "br-runner-toolkit"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "async-nats",
  "br-agentic-contract 0.4.0",
@@ -650,8 +647,8 @@ dependencies = [
  "br-llm-clients-core 0.6.0",
  "br-llm-messages",
  "br-runner-connection",
- "br-runner-jobs 0.4.0",
- "br-runner-jobs-client",
+ "br-runner-jobs",
+ "br-runner-jobs-client 0.2.0",
  "br-runner-toolkit",
  "br-util-nats-fabric",
  "chrono",
@@ -672,15 +669,15 @@ version = "0.0.0"
 dependencies = [
  "br-agentic-contract 0.4.0",
  "br-agentic-harness",
- "br-agentic-harness-contract 0.3.0",
+ "br-agentic-harness-contract",
  "br-agentic-nodes",
  "br-core-auth",
  "br-graph-contract",
  "br-llm-clients-core 0.6.0",
  "br-llm-clients-mock",
  "br-llm-messages",
- "br-runner-jobs 0.5.0",
- "br-runner-jobs-client",
+ "br-runner-jobs",
+ "br-runner-jobs-client 0.2.0",
  "br-runner-threads",
  "br-runner-toolkit",
  "contract-jobs 0.8.0",
@@ -693,9 +690,9 @@ dependencies = [
 
 [[package]]
 name = "br-sandbox-keeper"
-version = "0.2.1"
+version = "0.3.0"
 dependencies = [
- "br-agentic-harness-contract 0.3.0",
+ "br-agentic-harness-contract",
  "br-runner-sandbox",
  "bytes",
  "futures",
@@ -1109,7 +1106,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2481,7 +2478,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2592,7 +2589,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "969cde0349344dbbf58b5f9badbfb8f806db13969364eb8007c057ef687007d9"
 dependencies = [
  "annotate-snippets",
- "base64 0.22.1",
+ "base64 0.23.1",
  "encoding_rs_io",
  "granit-parser",
  "nohash-hasher",
@@ -3434,7 +3431,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -3748,3 +3745,19 @@ dependencies = [
  "cc",
  "pkg-config",
 ]
+
+[[patch.unused]]
+name = "br-llm-clients-anthropic"
+version = "0.4.0"
+
+[[patch.unused]]
+name = "br-llm-clients-api-anthropic-messages"
+version = "0.5.0"
+
+[[patch.unused]]
+name = "br-llm-clients-common-auth"
+version = "0.1.0"
+
+[[patch.unused]]
+name = "br-llm-clients-gcp-vertex"
+version = "0.4.0"

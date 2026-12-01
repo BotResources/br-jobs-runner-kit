@@ -21,7 +21,15 @@ fn given_the_manifest_when_the_normal_dependencies_are_read_then_the_jobs_client
     assert!(normal.contains("br-runner-jobs-client"));
     assert!(!normal.contains("br-runner-jobs ="));
     assert!(!normal.contains("package = \"br-runner-jobs\""));
-    assert!(normal.contains("br-agentic-contract/v0.3.0"));
+    let contract = normal
+        .lines()
+        .find(|line| line.contains("package = \"br-agentic-contract\""))
+        .expect("the agentic contract");
+    assert!(
+        contract.contains("tag = \"br-agentic-contract/v"),
+        "{contract}"
+    );
+    assert!(contract.contains("version = \"0.4.0\""), "{contract}");
 }
 
 #[test]
@@ -29,7 +37,12 @@ fn given_the_manifest_when_the_dev_dependencies_are_read_then_the_adapter_librar
  {
     let dev = section("dev-dependencies");
     assert!(dev.contains("package = \"br-runner-jobs\""));
-    assert!(dev.contains("br-runner-jobs/v0.4.0"));
+    let jobs = dev
+        .lines()
+        .find(|line| line.contains("package = \"br-runner-jobs\""))
+        .expect("the adapter library");
+    assert!(jobs.contains("tag = \"br-runner-jobs/v"), "{jobs}");
+    assert!(jobs.contains("version = \"0.6.0\""), "{jobs}");
     assert!(dev.contains("features = [\"test-double\"]"));
 }
 

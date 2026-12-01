@@ -17,7 +17,7 @@ fn renders_tool_result(parts: &[RenderedPart]) -> bool {
 async fn given_a_policy_when_a_tool_round_crosses_the_threshold_then_the_summary_call_is_made_at_the_boundary_and_the_reply_continues_from_the_checkpoint()
 -> Res {
     let rig = asked(model_client(false)?).await?;
-    rig.model.push_reply(tool_call(2000)?);
+    rig.model.push_reply(tool_call(100)?);
     rig.model.push_reply(text(SUMMARY, 5)?);
     rig.model.push_reply(text(FINAL, 20)?);
     rig.open(Some(policy()?)).await?;
@@ -115,7 +115,7 @@ async fn given_a_policy_when_a_tool_round_crosses_the_threshold_then_the_summary
 async fn given_a_policy_when_the_final_answer_crosses_the_threshold_then_the_compaction_is_stored_in_a_new_input_turn_and_no_new_pass_starts()
 -> Res {
     let rig = asked(model_client(false)?).await?;
-    rig.model.push_reply(text(FINAL, 2000)?);
+    rig.model.push_reply(text(FINAL, 200)?);
     rig.model.push_reply(text(SUMMARY, 5)?);
     rig.open(Some(policy()?)).await?;
 

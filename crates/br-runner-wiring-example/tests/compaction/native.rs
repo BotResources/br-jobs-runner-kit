@@ -11,7 +11,7 @@ use crate::support::*;
 async fn given_a_client_that_declares_native_compaction_when_the_threshold_is_crossed_then_the_harness_asks_for_a_native_summary_and_stores_its_block()
 -> Res {
     let rig = asked(model_client(true)?).await?;
-    rig.model.push_reply(tool_call(2000)?);
+    rig.model.push_reply(tool_call(100)?);
     rig.model.push_reply(native(SUMMARY)?);
     rig.model.push_reply(text(FINAL, 20)?);
     rig.open(Some(policy()?)).await?;
@@ -80,7 +80,7 @@ async fn given_a_client_that_declares_native_compaction_when_the_service_orders_
 async fn given_a_client_without_native_compaction_when_the_threshold_is_crossed_then_the_harness_asks_for_a_text_summary()
 -> Res {
     let rig = asked(model_client(false)?).await?;
-    rig.model.push_reply(tool_call(2000)?);
+    rig.model.push_reply(tool_call(100)?);
     rig.model.push_reply(text(SUMMARY, 5)?);
     rig.model.push_reply(text(FINAL, 20)?);
     rig.open(Some(policy()?)).await?;

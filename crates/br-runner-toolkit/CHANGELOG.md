@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+The library builds on `br-agentic-contract` 0.4.0. No change of the public surface of this crate.
+
+### Changed
+
+- The dependency on `br-agentic-contract` is 0.4.0 (per-crate pin); `br-llm-clients-core` is 0.6.0 and `br-llm-messages` 2.2.0 (workspace). The dev-dependency `br-runner-jobs` is 0.6.0, so that the tests and examples resolve one copy of the contract. The test `tests/dependencies.rs` follows the new pins.
+
 ## 0.3.1
 
 Released 2026-11-24.

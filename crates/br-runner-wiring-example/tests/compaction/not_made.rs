@@ -11,9 +11,9 @@ use crate::support::*;
 /// final answer crosses the threshold again and no second summary call is made.
 async fn reply_with_summary(summary: Reply, reason: NotMadeReason) -> Res {
     let rig = asked(model_client(false)?).await?;
-    rig.model.push_reply(tool_call(2000)?);
+    rig.model.push_reply(tool_call(100)?);
     rig.model.push_reply(summary);
-    rig.model.push_reply(text(FINAL, 2000)?);
+    rig.model.push_reply(text(FINAL, 200)?);
     rig.open(Some(policy()?)).await?;
 
     let answer = rig.run().await?;

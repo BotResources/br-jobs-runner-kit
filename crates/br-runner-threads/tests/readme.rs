@@ -45,6 +45,8 @@ fn workspace_line(name: &str) -> &'static str {
     WORKSPACE
         .lines()
         .chain(MANIFEST.lines())
+        // a development patch maps a package to a path; it is no pin
+        .filter(|line| !line.contains("{ path = \"/"))
         .find(|line| line.starts_with(&format!("{name} = ")))
         .unwrap_or_else(|| panic!("{name} is not in the crate or workspace manifest"))
 }

@@ -37,11 +37,11 @@ br-llm-messages = { git = "https://github.com/BotResources/br-llm-messages-rs", 
 br-util-nats-fabric = { git = "https://github.com/BotResources/br-rust-common", package = "br-util-nats-fabric", tag = "br-util-nats-fabric/v0.1.0", version = "0.1.0" }
 contract-threads = { git = "https://github.com/BotResources/svc-threads", package = "contract-threads", tag = "contract-threads/v0.10.0", version = "0.10.1" }
 br-runner-connection = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-connection", tag = "br-runner-connection/v0.1.1", version = "0.1.1" }
-br-runner-jobs = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-jobs", tag = "br-runner-jobs/v0.5.0", version = "0.5.0" }
-br-runner-jobs-client = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-jobs-client", tag = "br-runner-jobs-client/v0.1.1", version = "0.1.1" }
-br-runner-sandbox = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-sandbox", tag = "br-runner-sandbox/v0.1.0", version = "0.1.0" }
-br-runner-threads = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-threads", tag = "br-runner-threads/v0.8.0", version = "0.8.0" }
-br-runner-toolkit = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-toolkit", tag = "br-runner-toolkit/v0.3.1", version = "0.3.1" }
+br-runner-jobs = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-jobs", tag = "br-runner-jobs/v0.5.0", version = "0.6.0" }
+br-runner-jobs-client = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-jobs-client", tag = "br-runner-jobs-client/v0.1.1", version = "0.2.0" }
+br-runner-sandbox = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-sandbox", tag = "br-runner-sandbox/v0.1.0", version = "0.2.0" }
+br-runner-threads = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-threads", tag = "br-runner-threads/v0.8.0", version = "0.9.0" }
+br-runner-toolkit = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-toolkit", tag = "br-runner-toolkit/v0.3.1", version = "0.4.0" }
 br-graph-contract = { git = "https://github.com/BotResources/br-llm-graph-rs", package = "br-graph-contract", tag = "br-graph-contract/v0.1.0", version = "0.1.0" }
 br-graph-executor = { git = "https://github.com/BotResources/br-llm-graph-rs", package = "br-graph-executor", tag = "br-graph-executor/v0.1.0", version = "0.1.0" }
 br-llm-clients-core = { git = "https://github.com/BotResources/br-llm-clients-rs", package = "br-llm-clients-core", tag = "br-llm-clients-core/v0.5.0", version = "0.6.0" }
@@ -54,15 +54,22 @@ br-runner-sandbox = { path = "crates/br-runner-sandbox" }
 br-runner-threads = { path = "crates/br-runner-threads" }
 br-runner-toolkit = { path = "crates/br-runner-toolkit" }
 
-# BEGIN compaction-wave proof patch — development only, removed before release.
+# BEGIN compaction-wave development patch — removed before release.
 # Upstream crates of the wave, reached in their sibling worktrees until they are released.
 # Manifests keep the old tag with the new version (Cargo refuses a tag that does not exist yet).
 [patch."https://github.com/BotResources/br-llm-messages-rs"]
 br-llm-messages = { path = "../br-llm-messages-rs-wt-compaction/crates/br-llm-messages" }
 
 [patch."https://github.com/BotResources/br-llm-clients-rs"]
-br-llm-clients-core = { path = "../br-llm-clients-rs/.claude/worktrees/feat-compaction-core-24b18e/crates/br-llm-clients-core" }
-br-llm-clients-common-call = { path = "../br-llm-clients-rs/.claude/worktrees/feat-compaction-core-24b18e/crates/br-llm-clients-common-call" }
+# One tree for core and the Claude clients: they depend on each other by path.
+br-llm-clients-core = { path = "../br-llm-clients-rs/.claude/worktrees/feat-compaction-claude-clients-9a5728/crates/br-llm-clients-core" }
+br-llm-clients-common-call = { path = "../br-llm-clients-rs/.claude/worktrees/feat-compaction-claude-clients-9a5728/crates/br-llm-clients-common-call" }
+br-llm-clients-common-http = { path = "../br-llm-clients-rs/.claude/worktrees/feat-compaction-claude-clients-9a5728/crates/br-llm-clients-common-http" }
+br-llm-clients-common-sse = { path = "../br-llm-clients-rs/.claude/worktrees/feat-compaction-claude-clients-9a5728/crates/br-llm-clients-common-sse" }
+br-llm-clients-common-auth = { path = "../br-llm-clients-rs/.claude/worktrees/feat-compaction-claude-clients-9a5728/crates/br-llm-clients-common-auth" }
+br-llm-clients-api-anthropic-messages = { path = "../br-llm-clients-rs/.claude/worktrees/feat-compaction-claude-clients-9a5728/crates/br-llm-clients-api-anthropic-messages" }
+br-llm-clients-anthropic = { path = "../br-llm-clients-rs/.claude/worktrees/feat-compaction-claude-clients-9a5728/crates/br-llm-clients-anthropic" }
+br-llm-clients-gcp-vertex = { path = "../br-llm-clients-rs/.claude/worktrees/feat-compaction-claude-clients-9a5728/crates/br-llm-clients-gcp-vertex" }
 br-llm-clients-mock = { path = "../br-llm-clients-rs/.claude/worktrees/feat-compaction-other-clients-b70899/crates/br-llm-clients-mock" }
 
 [patch."https://github.com/BotResources/br-llm-graph-rs"]
@@ -73,4 +80,4 @@ br-agentic-harness = { path = "../br-llm-graph-rs-wt-compaction-harness/crates/b
 
 [patch."https://github.com/BotResources/svc-threads"]
 contract-threads = { path = "../svc-threads-wt-compaction/crates/contract-threads" }
-# END compaction-wave proof patch
+# END compaction-wave development patch

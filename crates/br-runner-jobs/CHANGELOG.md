@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0
+
+The adapters meet the ports as `br-agentic-contract` 0.4.0 and `br-agentic-harness-contract` 0.3.0 state them. No change of the public surface of this crate.
+
+### Changed
+
+- The dependencies are `br-agentic-contract` 0.4.0, `br-agentic-harness-contract` 0.3.0, `br-llm-messages` 2.2.0 and `br-runner-jobs-client` 0.2.0 (per-crate pins). The ports it adapts are the same, so the adapters and their tests run unchanged. The pin test follows the new versions.
+
 ## 0.5.0
 
 The adapter of the harness mail port meets the port as `br-agentic-harness-contract` 0.2.0 states it. No source change of this crate; `MailPortAdapter` now implements the `MailPort` of `br-agentic-harness-contract` 0.2.0, so a consumer moves to that contract version together with this crate.
