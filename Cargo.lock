@@ -372,6 +372,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "br-llm-clients-anthropic"
+version = "0.4.0"
+dependencies = [
+ "br-llm-clients-api-anthropic-messages",
+ "br-llm-clients-common-call",
+ "br-llm-clients-common-http",
+ "br-llm-clients-core 0.6.0",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
+name = "br-llm-clients-api-anthropic-messages"
+version = "0.5.0"
+dependencies = [
+ "br-llm-clients-common-call",
+ "br-llm-clients-core 0.6.0",
+ "br-llm-messages",
+ "serde_json",
+]
+
+[[package]]
+name = "br-llm-clients-common-auth"
+version = "0.1.0"
+dependencies = [
+ "br-llm-clients-common-http",
+ "serde_json",
+ "thiserror",
+ "tokio",
+]
+
+[[package]]
 name = "br-llm-clients-common-call"
 version = "0.4.0"
 dependencies = [
@@ -426,6 +458,22 @@ dependencies = [
  "serde_json",
  "thiserror",
  "uuid",
+]
+
+[[package]]
+name = "br-llm-clients-gcp-vertex"
+version = "0.4.0"
+dependencies = [
+ "base64 0.23.1",
+ "br-llm-clients-api-anthropic-messages",
+ "br-llm-clients-common-auth",
+ "br-llm-clients-common-call",
+ "br-llm-clients-common-http",
+ "br-llm-clients-core 0.6.0",
+ "ring",
+ "rustls-pki-types",
+ "serde_json",
+ "thiserror",
 ]
 
 [[package]]
@@ -673,7 +721,11 @@ dependencies = [
  "br-agentic-nodes",
  "br-core-auth",
  "br-graph-contract",
+ "br-llm-clients-anthropic",
+ "br-llm-clients-common-call",
+ "br-llm-clients-common-http",
  "br-llm-clients-core 0.6.0",
+ "br-llm-clients-gcp-vertex",
  "br-llm-clients-mock",
  "br-llm-messages",
  "br-runner-jobs",
@@ -3745,19 +3797,3 @@ dependencies = [
  "cc",
  "pkg-config",
 ]
-
-[[patch.unused]]
-name = "br-llm-clients-anthropic"
-version = "0.4.0"
-
-[[patch.unused]]
-name = "br-llm-clients-api-anthropic-messages"
-version = "0.5.0"
-
-[[patch.unused]]
-name = "br-llm-clients-common-auth"
-version = "0.1.0"
-
-[[patch.unused]]
-name = "br-llm-clients-gcp-vertex"
-version = "0.4.0"

@@ -14,7 +14,7 @@ use super::model::TOOL;
 
 pub const TOOL_RESULT: &str = "the quarterly figures: 42";
 
-struct Lookup;
+struct Lookup(String);
 
 impl ToolCode for Lookup {
     fn call<'a>(
@@ -24,17 +24,22 @@ impl ToolCode for Lookup {
         _result: &'a mut dyn ResultStream,
     ) -> PortFuture<'a, Result<ToolContent, ToolFault>> {
         Box::pin(async move {
-            let block = ToolBlock::text(TOOL_RESULT).map_err(ToolFault::new)?;
+            let block = ToolBlock::text(self.0.as_str()).map_err(ToolFault::new)?;
             Ok(ToolContent::new(vec![block], false))
         })
     }
 }
 
 pub fn lookup() -> Result<Tool, Failure> {
+    lookup_giving(TOOL_RESULT)
+}
+
+/// The lookup tool, giving `result` at every call.
+pub fn lookup_giving(result: impl Into<String>) -> Result<Tool, Failure> {
     let spec = ToolSpec::new(
         ToolName::new(TOOL)?,
         "looks up the figures",
         Parameters::new(Vec::new())?,
     )?;
-    Ok(Tool::new(spec, Arc::new(Lookup)))
+    Ok(Tool::new(spec, Arc::new(Lookup(result.into()))))
 }

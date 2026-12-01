@@ -29,7 +29,7 @@ use uuid::Uuid;
 
 use super::Failure;
 use super::seed;
-use super::tools::lookup;
+use super::tools::{lookup, lookup_giving};
 use crate::fields::{AddLine, Report};
 use crate::ports::StaticPrompt;
 use crate::threads::thread_adapter;
@@ -62,24 +62,57 @@ impl ReactOutcomePort<Report> for LastText {
     }
 }
 
+/// What a rig is built with, past its model client and its thread.
+pub struct RigParts {
+    pub prompt: String,
+    pub tool_result: Option<String>,
+    /// The bound of one model call and of one tool call.
+    pub step_timeout: Duration,
+    pub thinking: ThinkingExpectation,
+}
+
+impl Default for RigParts {
+    fn default() -> Self {
+        Self {
+            prompt: PROMPT.to_owned(),
+            tool_result: None,
+            step_timeout: Duration::from_secs(5),
+            thinking: ThinkingExpectation::NotExpected,
+        }
+    }
+}
+
 /// One agent, one thread, one harness, one model client.
-pub struct Rig {
+pub struct Rig<M: Client + 'static = MockClient> {
     pub threads: MemoryThreads,
     pub harness: Harness<Report>,
-    pub model: Arc<MockClient>,
+    pub model: Arc<M>,
     pub instance: InstanceId,
     pub thread: ThreadRef,
     pub conversation: ConversationId,
     pub agent: AgentId,
     pub author: Author,
     record: Record,
+    step_timeout: Duration,
+    thinking: ThinkingExpectation,
 }
 
-impl Rig {
+impl Rig<MockClient> {
     /// Builds the wiring. `history` is the thread as Threads holds it before the run; the first
     /// argument gives the turns from the agent and its author.
     pub async fn new(
         model: MockClient,
+        history: impl FnOnce(AgentId, &Author) -> Result<Vec<Turn>, Failure>,
+    ) -> Result<Self, Failure> {
+        Self::with_parts(model, RigParts::default(), history).await
+    }
+}
+
+impl<M: Client + 'static> Rig<M> {
+    /// Builds the wiring on any model client.
+    pub async fn with_parts(
+        model: M,
+        parts: RigParts,
         history: impl FnOnce(AgentId, &Author) -> Result<Vec<Turn>, Failure>,
     ) -> Result<Self, Failure> {
         let threads = MemoryThreads::new();
@@ -98,8 +131,14 @@ impl Rig {
         let history: Arc<dyn HarnessHistory> = adapter;
         let harness = Harness::<Report>::builder(
             history,
-            Arc::new(StaticPrompt(PROMPT.to_owned())),
-            Arc::new(FixedToolsPort::new(&record, vec![lookup()?])),
+            Arc::new(StaticPrompt(parts.prompt)),
+            Arc::new(FixedToolsPort::new(
+                &record,
+                vec![match parts.tool_result {
+                    Some(result) => lookup_giving(result)?,
+                    None => lookup()?,
+                }],
+            )),
         )
         .build();
         Ok(Self {
@@ -112,6 +151,8 @@ impl Rig {
             agent,
             author,
             record,
+            step_timeout: parts.step_timeout,
+            thinking: parts.thinking,
         })
     }
 
@@ -140,16 +181,13 @@ impl Rig {
         .with_incoming(self.harness.incoming().ok_or("no incoming adapter")?);
         let client = self.harness.client(self.model.clone() as Arc<dyn Client>);
         let spec = ReactSpec {
-            fallback: FallbackList::new(vec![ModelClient::new(
-                client,
-                ThinkingExpectation::NotExpected,
-            )])?,
+            fallback: FallbackList::new(vec![ModelClient::new(client, self.thinking)])?,
             outcome: Arc::new(LastText),
             author: AuthorSource::Fixed(self.author.clone()),
         };
         let settings = Settings::new(
             StepLimit::new(20)?,
-            Timeouts::new(Duration::from_secs(5), Duration::from_secs(5))?,
+            Timeouts::new(self.step_timeout, self.step_timeout)?,
             WebAccess::Full,
         );
         Ok(ReactAgent::new("agent", ports, settings, spec))
@@ -162,7 +200,7 @@ impl Rig {
         let instance = node.create(cancel.view(), self.instance).await?;
         let (input, mut events) = instance.into_parts();
         input.give(Input::new(Arc::new(State::create(Report::default())?)))?;
-        let event = tokio::time::timeout(Duration::from_secs(30), events.recv()).await??;
+        let event = tokio::time::timeout(self.step_timeout * 6, events.recv()).await??;
         match event {
             Event::Result(AddLine(text)) => Ok(text),
             Event::Failed(cause) => Err(format!("the node failed: {cause:?}").into()),
