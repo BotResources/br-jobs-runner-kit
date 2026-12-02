@@ -64,46 +64,53 @@ impl SharedThread {
     }
 
     /// Adds to the thread every write of the adapters not added yet, as Threads orders them:
-    /// the stored messages first, then the chunks of each message in sequence (a model response
-    /// streamed as deltas is added when it completes), then the closings. The commands and the
-    /// chunks travel on two lanes.
+    /// the commands in the order they were sent; the chunks of a message (a model response
+    /// streamed as deltas is added when it completes) before the closing of that message, as
+    /// the seal of the closing covers them. The commands and the chunks travel on two lanes.
     pub fn absorb(&self) -> Result<(), Failure> {
         let operations = self.threads.operations();
         let mut absorbed = self.absorbed.lock().map_err(poisoned)?;
         let mut state = self.state.lock().map_err(poisoned)?;
         let new = &operations[(*absorbed).min(operations.len())..];
-        let mut messages: Vec<Uuid> = Vec::new();
-        for operation in new {
-            if let Operation::Chunk { message_id, .. } = operation
-                && !messages.contains(message_id)
-            {
-                messages.push(*message_id);
-            }
-        }
-        let mut chunks: Vec<(usize, u64, &Chunk)> = new
+        let mut chunks: Vec<(Uuid, u64, &Chunk)> = new
             .iter()
             .filter_map(|o| match o {
                 Operation::Chunk {
                     message_id,
                     seq,
                     chunk,
-                } => Some((messages.iter().position(|m| m == message_id)?, *seq, chunk)),
+                } => Some((*message_id, *seq, chunk)),
                 _ => None,
             })
             .collect();
         chunks.sort_by_key(|(message, seq, _)| (*message, *seq));
-        for operation in new.iter().filter(|o| is_store(o)) {
-            apply_command(&mut state, operation)?;
-        }
         let mut drafts: HashMap<EntryId, ResponseDraft> = HashMap::new();
-        for (message, _, chunk) in chunks {
-            apply_chunk(&mut state, &mut drafts, messages[message], chunk)?;
-        }
-        for operation in new
-            .iter()
-            .filter(|o| matches!(o, Operation::Command(_)) && !is_store(o))
-        {
+        let mut folded: Vec<Uuid> = Vec::new();
+        let mut fold = |state: &mut Conversation, message: Uuid| -> Result<(), Failure> {
+            if folded.contains(&message) {
+                return Ok(());
+            }
+            folded.push(message);
+            for (_, _, chunk) in chunks.iter().filter(|(m, _, _)| *m == message) {
+                apply_chunk(state, &mut drafts, message, chunk)?;
+            }
+            Ok(())
+        };
+        for operation in new {
+            let Operation::Command(command) = operation else {
+                continue;
+            };
+            match &command.body {
+                CommandBody::Complete(c) => fold(&mut state, c.message_id)?,
+                CommandBody::Fail(f) => fold(&mut state, f.message_id)?,
+                _ => {}
+            }
             apply_command(&mut state, operation)?;
+        }
+        // The chunks of a message still streaming.
+        let open: Vec<Uuid> = chunks.iter().map(|(m, _, _)| *m).collect();
+        for message in open {
+            fold(&mut state, message)?;
         }
         *absorbed = operations.len();
         Ok(())
@@ -117,10 +124,6 @@ impl SharedThread {
     pub fn view(&self, agent: AgentId) -> Result<String, Failure> {
         Ok(self.conversation()?.project_for(agent).to_json()?)
     }
-}
-
-fn is_store(operation: &Operation) -> bool {
-    matches!(operation, Operation::Command(c) if matches!(c.body, CommandBody::Store(_)))
 }
 
 fn closure(reason: Option<ClosureReason>) -> Result<TurnEntry, Failure> {

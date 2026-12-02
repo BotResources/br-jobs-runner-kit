@@ -3,6 +3,7 @@
 //! and the mock client of br-llm-clients-mock.
 
 mod agents;
+mod further;
 mod native;
 mod no_policy;
 mod not_made;
