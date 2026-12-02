@@ -6,8 +6,8 @@ use std::time::Duration;
 use br_llm_clients_common_call::{CallEndpoint, ObservedClient, RawUsageCell};
 use br_llm_clients_common_http::Endpoint;
 use br_llm_clients_core::{
-    BoxFuture, CacheRequirement, CallOutcome, CallReport, Client, ClientError, ClientRequest,
-    ClientSettings, MaxOutputTokens, ReasoningLevel, StreamSink,
+    BoxFuture, CacheRequirement, CallOutcome, CallReport, Capabilities, Client, ClientError,
+    ClientRequest, ClientSettings, MaxOutputTokens, ReasoningLevel, StreamSink,
 };
 use br_llm_messages::{
     DeltaOp, EntryId, ModelName, ResponseDelta, ResponseMetadataUpdate, TurnId, Usage,
@@ -64,6 +64,10 @@ impl Client for FakeClient {
 
     fn settings(&self) -> &ClientSettings {
         &self.settings
+    }
+
+    fn capabilities(&self) -> Capabilities {
+        super::distinct_capabilities()
     }
 }
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0
+
+The envelope gives the capabilities of the wrapped client.
+
+### Added
+
+- `MeteredClient` forwards `Client::capabilities` to the wrapped client. A test checks that it gives the capabilities of the wrapped client, not a default.
+
+### Changed
+
+- The dependencies are `br-llm-clients-core` 0.6.0 and `br-llm-clients-common-call` 0.4.0.
+
 ## 0.1.0
 
 The envelope around any model client of a runner: one model call record per call, published on the bus as the integration command of a consuming service. Registry: library `br-runner-model-calls`, minor 0.1.

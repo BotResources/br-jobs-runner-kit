@@ -13,8 +13,9 @@ use br_llm_clients_common_call::{
 };
 use br_llm_clients_common_http::{Endpoint, HttpClient, HttpConfig, NoAuthorizer};
 use br_llm_clients_core::{
-    BoxFuture, CacheRequirement, CallOutcome, Client, ClientError, ClientRequest, ClientSettings,
-    IdSource, MaxOutputTokens, OutputMode, ReasoningLevel, RenderedHistory, StreamSink,
+    BoxFuture, CacheRequirement, CallOutcome, Capabilities, Client, ClientError, ClientRequest,
+    ClientSettings, IdSource, MaxOutputTokens, OutputMode, ReasoningLevel, RenderedHistory,
+    StreamSink,
 };
 use br_llm_messages::{BlockId, ModelName, ResponseEnding, Usage};
 use serde_json::Value;
@@ -166,6 +167,10 @@ impl Client for TestClient {
 
     fn settings(&self) -> &ClientSettings {
         &self.settings
+    }
+
+    fn capabilities(&self) -> Capabilities {
+        super::distinct_capabilities()
     }
 }
 

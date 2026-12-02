@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+The adapter of the sandbox port meets the port as `br-agentic-harness-contract` 0.3.0 states it. No change of the public surface of this crate.
+
+### Changed
+
+- The dependency on `br-agentic-harness-contract` is 0.3.0 (per-crate pin). The sandbox port is the same as in 0.2.0, so the adapter and its tests run unchanged. New test `tests/contract_pin.rs` checks the pin and the one copy in the lock.
+
 ## 0.1.3
 
 ### Fixed
