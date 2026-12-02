@@ -135,13 +135,24 @@ impl<M: Client + 'static> Rig<M> {
         author: Author,
         model: M,
     ) -> Result<Self, Failure> {
+        Self::on_shared_with(shared, agent, author, model, RigParts::default()).await
+    }
+
+    /// `on_shared` with the parts given.
+    pub async fn on_shared_with(
+        shared: &SharedThread,
+        agent: AgentId,
+        author: Author,
+        model: M,
+        parts: RigParts,
+    ) -> Result<Self, Failure> {
         Self::build(
             shared.threads.clone(),
             shared.conversation,
             agent,
             author,
             model,
-            RigParts::default(),
+            parts,
         )
         .await
     }
