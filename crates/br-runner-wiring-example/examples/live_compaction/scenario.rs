@@ -4,6 +4,8 @@
 use std::fmt::Write;
 
 pub const ASK: &str = "Use the lookup tool once to get the quarterly figures. Then give the revenue of row 7 in one short sentence.";
+/// The further reply: its answer is in the thread only through the compaction of the first.
+pub const FURTHER: &str = "Without the tool, what was the revenue of row 7 again?";
 pub const BASE: &str = "Summarize the conversation. Quote the pending human request word for word, then the facts found and the work that remains.";
 
 /// About 4 900 tokens: above the smallest cacheable prefix of the current Claude models.

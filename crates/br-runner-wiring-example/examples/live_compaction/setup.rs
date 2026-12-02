@@ -1,9 +1,13 @@
 //! The provider client from the environment. No value of a credential is printed.
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 use std::time::Duration;
 
 use br_llm_clients_anthropic::{AnthropicClient, AnthropicConfig};
+use br_llm_clients_aws_bedrock::{
+    AwsCredentials, BedrockClient, BedrockConfig, BedrockCredential, StaticCredentials,
+};
 use br_llm_clients_common_call::ObservedClient;
 use br_llm_clients_common_http::{Endpoint, HttpClient, HttpConfig, Secret};
 use br_llm_clients_core::{CacheRequirement, ClientSettings, MaxOutputTokens, ReasoningLevel};
@@ -39,7 +43,10 @@ impl Choice {
     }
 
     pub fn thinking(&self) -> bool {
-        ALWAYS_THINKING.contains(&self.model.as_str())
+        // A Bedrock inference profile id ends with the model id.
+        ALWAYS_THINKING
+            .iter()
+            .any(|model| self.model.as_str().ends_with(model))
     }
 
     fn settings(&self, provider_name: &str) -> Result<ClientSettings, Failure> {
@@ -103,7 +110,29 @@ pub fn client(choice: &Choice) -> Result<Box<dyn ObservedClient>, Failure> {
                     VertexClient::new(settings, config, http).map_err(|e| e.to_string())?,
                 ))
             }
-            other => Err(format!("LIVE_PROVIDER {other} is not anthropic or vertex").into()),
+            "bedrock" => {
+                let secret = Secret::new(required("AWS_SECRET_ACCESS_KEY")?)
+                    .map_err(|_| "AWS_SECRET_ACCESS_KEY is empty")?;
+                let mut credentials =
+                    AwsCredentials::new(required("AWS_ACCESS_KEY_ID")?, secret)
+                        .map_err(|_| "AWS_ACCESS_KEY_ID is not a valid access key id")?;
+                if let Some(token) = optional("AWS_SESSION_TOKEN") {
+                    credentials = credentials.with_session_token(
+                        Secret::new(token).map_err(|_| "AWS_SESSION_TOKEN is empty")?,
+                    );
+                }
+                let config = BedrockConfig::new(
+                    required("AWS_REGION")?,
+                    BedrockCredential::Sigv4(Arc::new(StaticCredentials::new(credentials))),
+                );
+                let settings = choice.settings(br_llm_clients_aws_bedrock::PROVIDER_NAME)?;
+                Ok(Box::new(
+                    BedrockClient::new(settings, config, http).map_err(|e| e.to_string())?,
+                ))
+            }
+            other => {
+                Err(format!("LIVE_PROVIDER {other} is not anthropic, vertex or bedrock").into())
+            }
         }
     }
 }

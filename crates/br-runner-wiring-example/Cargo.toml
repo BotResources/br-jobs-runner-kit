@@ -31,6 +31,7 @@ uuid.workspace = true
 [dev-dependencies]
 # The live compaction check (examples/live_compaction): real providers, run by hand.
 br-llm-clients-anthropic = { git = "https://github.com/BotResources/br-llm-clients-rs", package = "br-llm-clients-anthropic", tag = "br-llm-clients-anthropic/v0.3.0", version = "0.4.0" }
+br-llm-clients-aws-bedrock = { git = "https://github.com/BotResources/br-llm-clients-rs", package = "br-llm-clients-aws-bedrock", branch = "main", version = "0.5.0" }
 br-llm-clients-common-call = { git = "https://github.com/BotResources/br-llm-clients-rs", package = "br-llm-clients-common-call", tag = "br-llm-clients-common-call/v0.3.0", version = "0.4.0" }
 br-llm-clients-common-http = { git = "https://github.com/BotResources/br-llm-clients-rs", package = "br-llm-clients-common-http", tag = "br-llm-clients-common-http/v0.2.0", version = "0.2.0" }
 br-llm-clients-gcp-vertex = { git = "https://github.com/BotResources/br-llm-clients-rs", package = "br-llm-clients-gcp-vertex", tag = "br-llm-clients-gcp-vertex/v0.3.0", version = "0.4.0" }
