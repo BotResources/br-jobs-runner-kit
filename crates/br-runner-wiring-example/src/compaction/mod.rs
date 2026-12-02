@@ -5,6 +5,7 @@
 pub mod model;
 pub mod rig;
 pub mod seed;
+pub mod shared;
 pub mod tools;
 pub mod written;
 

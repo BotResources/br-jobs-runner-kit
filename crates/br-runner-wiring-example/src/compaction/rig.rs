@@ -29,6 +29,7 @@ use uuid::Uuid;
 
 use super::Failure;
 use super::seed;
+use super::shared::SharedThread;
 use super::tools::{lookup, lookup_giving};
 use crate::fields::{AddLine, Report};
 use crate::ports::StaticPrompt;
@@ -119,11 +120,41 @@ impl<M: Client + 'static> Rig<M> {
         let agent = AgentId::from_uuid(Uuid::now_v7())?;
         let author = Author::new("Analyst")?;
         let conversation = ConversationId::from_uuid(Uuid::now_v7())?;
-        let thread = ThreadRef::from_uuid(conversation.as_uuid())?;
         seed::serve(
             &threads,
             &seed::conversation(conversation, history(agent, &author)?)?,
         )?;
+        Self::build(threads, conversation, agent, author, model, parts).await
+    }
+
+    /// The wiring of `agent` on a thread that other agents share: its own Threads adapter,
+    /// harness and model client.
+    pub async fn on_shared(
+        shared: &SharedThread,
+        agent: AgentId,
+        author: Author,
+        model: M,
+    ) -> Result<Self, Failure> {
+        Self::build(
+            shared.threads.clone(),
+            shared.conversation,
+            agent,
+            author,
+            model,
+            RigParts::default(),
+        )
+        .await
+    }
+
+    async fn build(
+        threads: MemoryThreads,
+        conversation: ConversationId,
+        agent: AgentId,
+        author: Author,
+        model: M,
+        parts: RigParts,
+    ) -> Result<Self, Failure> {
+        let thread = ThreadRef::from_uuid(conversation.as_uuid())?;
         let cell = Arc::new(OnceLock::new());
         cell.set(agent).map_err(|_| "the agent was set twice")?;
         let adapter = thread_adapter(&threads.client(), cell, author.clone()).await?;

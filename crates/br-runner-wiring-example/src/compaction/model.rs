@@ -6,7 +6,7 @@ use std::num::NonZeroU32;
 use br_llm_clients_core::{
     CacheRequirement, Capabilities, CapabilitiesSpec, ClientSettings, ReasoningLevel,
 };
-use br_llm_clients_mock::{MockClient, Reply, Sketch};
+use br_llm_clients_mock::{MockClient, Reply, SequentialIdSource, Sketch};
 use br_llm_messages::{
     BlockId, CompactionBlock, ContentBlock, EntryId, ModelName, ModelResponse, ResponseEnding,
     ResponseMetadata, Usage,
@@ -21,6 +21,12 @@ pub const TOOL: &str = "lookup";
 /// A mock client. `native` sets the compaction capability: with it the harness asks for a native
 /// summary, without it for a text summary.
 pub fn model_client(native: bool) -> Result<MockClient, Failure> {
+    model_client_from(native, 0)
+}
+
+/// A mock client whose response identities start at `first`, so that two agents of one thread
+/// never answer with the same identity.
+pub fn model_client_from(native: bool, first: u64) -> Result<MockClient, Failure> {
     let limit = NonZeroU32::new(4096).ok_or("a zero output limit")?;
     let settings = ClientSettings::new(
         ModelName::new(MODEL)?,
@@ -32,7 +38,9 @@ pub fn model_client(native: bool) -> Result<MockClient, Failure> {
         compaction: native,
         ..CapabilitiesSpec::everything()
     })?;
-    Ok(MockClient::new(settings, capabilities))
+    Ok(MockClient::builder(settings, capabilities)
+        .id_source(SequentialIdSource::starting_at(first))
+        .build())
 }
 
 fn usage(input: u64) -> Usage {

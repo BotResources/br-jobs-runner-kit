@@ -2,6 +2,7 @@
 //! harness of br-agentic-harness, the Threads adapter of br-runner-threads over its test double,
 //! and the mock client of br-llm-clients-mock.
 
+mod agents;
 mod native;
 mod no_policy;
 mod not_made;
