@@ -7,7 +7,7 @@ The controller of the sandbox pools of `br-runner-sandbox`. It reads the `Sandbo
 ## Install
 
 ```toml
-br-sandbox-keeper = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-sandbox-keeper", tag = "br-sandbox-keeper/v0.2.1", version = "0.2.1" }
+br-sandbox-keeper = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-sandbox-keeper", tag = "br-sandbox-keeper/v0.3.0", version = "0.3.0" }
 ```
 
 The crate takes the names of the labels, the annotations, the pool condition and the store keys from `br-runner-sandbox`, except the annotation `{label_prefix}/template-hash`, which the crate names itself, and a crate that names the types of that sibling must reach it through the same git url and the same tag string. The image `ghcr.io/botresources/br-sandbox-keeper` holds the binary and the system root certificates, and its tag is the version of the crate.
