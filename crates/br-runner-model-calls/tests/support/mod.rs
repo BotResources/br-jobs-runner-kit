@@ -10,7 +10,9 @@ pub mod server;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use br_llm_clients_core::{BoxFuture, ClientRequest, OutputMode, StreamSink};
+use br_llm_clients_core::{
+    BoxFuture, Capabilities, CapabilitiesSpec, ClientRequest, OutputMode, StreamSink,
+};
 use br_llm_messages::{
     AgentId, Conversation, ConversationId, EntryId, HumanId, HumanMessage, IncomingEntry,
     InputTurn, Perspective, PlainBlock, ResponseDelta, TextBlock, Turn, TurnId,
@@ -22,6 +24,16 @@ pub use client::{TestClient, test_client};
 pub use command::{Capturing, CapturingCommand, TestCommand, UnserializableCommand, coords};
 pub use nats::Bus;
 pub use server::{Reply, Step, TestServer};
+
+/// Capabilities that are neither everything nor nothing, so that a client that
+/// answers `everything()` or `nothing()` in their place is caught.
+pub fn distinct_capabilities() -> Capabilities {
+    Capabilities::normalized(CapabilitiesSpec {
+        compaction: true,
+        caching: false,
+        ..CapabilitiesSpec::nothing()
+    })
+}
 
 pub fn uuid_of(n: u64) -> Uuid {
     Uuid::from_u128(0x0190_0000_0000_7000_8000_0000_0000_0000 | u128::from(n))

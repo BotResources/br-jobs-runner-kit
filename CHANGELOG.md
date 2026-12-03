@@ -11,6 +11,10 @@ headings and is released under the tag `{library}/v{version}`.
 
 ## Unreleased
 
+### Changed
+
+- `br-runner-jobs-client` 0.2.0, `br-runner-sandbox` 0.2.0 and `br-runner-model-calls` 0.2.0 take the compaction releases of their upstream libraries by release tag (`br-agentic-contract` 0.4.0, `br-agentic-harness-contract` 0.3.0, `br-llm-messages` 2.2.0, `br-llm-clients-core` 0.6.0, `br-llm-clients-common-call` 0.4.0). The other crates of the workspace keep their released dependencies: they take `br-runner-jobs-client` 0.1.1 and `br-runner-sandbox` 0.1.3 from their release tags until their own release moves them, so `Cargo.lock` holds two lines of these libraries and the root `[patch]` of this repository no longer maps these two crates. See the changelog of each crate.
+
 ### Added
 
 - `br-runner-model-calls` 0.1.0 (new crate, registry library `br-runner-model-calls`, minor 0.1): an envelope around any `ObservedClient` of the `br-llm-clients` family that publishes one model call record per call as the integration command of a consuming service, through the `Fabric` of `br-util-nats-fabric`, without blocking or failing the call. It depends on `br-llm-clients-common-call` 0.3 by the git branch `feat/observed-calls` until that version is released (a git tag must replace the branch before this crate is released), and on `br-llm-clients-core` by the tag of the workspace, so the build holds one copy of the core. `Cargo.lock` adds the crate, `br-llm-clients-common-call` 0.3.0 from that branch, `br-llm-clients-common-http` 0.2.0 and `br-llm-clients-common-sse` 0.1.0 and their dependencies. CI: the crate is tracked, its JetStream tests run in the e2e job, and a gate checks that it reaches no `br-llm-clients` library other than core and common-call (with its http and sse layers). See `crates/br-runner-model-calls/CHANGELOG.md`.

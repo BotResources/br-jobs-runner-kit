@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+The types of `br-agentic-contract` that this library names are those of `br-agentic-contract` 0.4.0. Nothing else changes.
+
+### Changed
+
+- The dependency on `br-agentic-contract` is 0.4.0 (per-crate pin). New test `tests/contract_pin.rs` checks the pin and the one copy in the lock.
+
 ## 0.1.1
 
 ### Added
