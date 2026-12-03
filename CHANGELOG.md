@@ -13,6 +13,8 @@ headings and is released under the tag `{library}/v{version}`.
 
 ### Changed
 
+- `br-runner-threads` 0.9.0 (tests for a Compaction entry through the adapter; no source change) and the pin-only minors `br-runner-jobs` 0.6.0, `br-runner-as-node` 0.4.0, `br-runner-as-tool` 0.4.0 and `br-sandbox-keeper` 0.3.0 take the compaction releases by release tag (`br-agentic-contract` 0.4.0, `br-agentic-harness-contract` 0.3.0, `br-llm-messages` 2.2.0, `br-llm-clients-core` 0.6.0, `contract-threads` 0.10.1, `br-runner-jobs-client` 0.2.0, `br-runner-sandbox` 0.2.0). The workspace pin of the sandbox is 0.2.0 again and mapped by the root `[patch]`; `br-runner-toolkit` and the wiring example stay on their released dependencies, so the root `[patch]` no longer maps `br-runner-jobs` and `br-runner-threads` and `Cargo.lock` holds two lines of these libraries. See the changelog of each crate.
+
 - `br-runner-jobs-client` 0.2.0, `br-runner-sandbox` 0.2.0 and `br-runner-model-calls` 0.2.0 take the compaction releases of their upstream libraries by release tag (`br-agentic-contract` 0.4.0, `br-agentic-harness-contract` 0.3.0, `br-llm-messages` 2.2.0, `br-llm-clients-core` 0.6.0, `br-llm-clients-common-call` 0.4.0). The other crates of the workspace keep their released dependencies: they take `br-runner-jobs-client` 0.1.1 and `br-runner-sandbox` 0.1.3 from their release tags until their own release moves them, so `Cargo.lock` holds two lines of these libraries and the root `[patch]` of this repository no longer maps these two crates. See the changelog of each crate.
 
 ### Added

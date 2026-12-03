@@ -42,9 +42,10 @@ fn install_block() -> Vec<(String, String)> {
 }
 
 fn workspace_line(name: &str) -> &'static str {
-    WORKSPACE
+    MANIFEST
         .lines()
-        .chain(MANIFEST.lines())
+        .chain(WORKSPACE.lines())
+        .filter(|line| !line.contains("workspace = true"))
         .find(|line| line.starts_with(&format!("{name} = ")))
         .unwrap_or_else(|| panic!("{name} is not in the crate or workspace manifest"))
 }

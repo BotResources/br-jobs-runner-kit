@@ -1,3 +1,5 @@
+use br_agentic_harness_contract::{CompactOrder, Instructions};
+
 #[path = "../../../tests/lock_closure/mod.rs"]
 mod lock_closure;
 
@@ -5,9 +7,9 @@ const MANIFEST: &str = include_str!("../Cargo.toml");
 const LOCK: &str = include_str!("../../../Cargo.lock");
 
 const CONTRACT: &str = "br-agentic-harness-contract";
-const CONTRACT_VERSION: &str = "0.2.0";
+const CONTRACT_VERSION: &str = "0.3.0";
 const AGENTIC: &str = "br-agentic-contract";
-const AGENTIC_VERSION: &str = "0.3.0";
+const AGENTIC_VERSION: &str = "0.4.0";
 const GRAPH_GIT_URL: &str = "git+https://github.com/BotResources/br-llm-graph-rs?tag=";
 
 fn lock_entries(name: &str) -> Vec<&'static str> {
@@ -47,7 +49,7 @@ fn pin_line(name: &str) -> &'static str {
 }
 
 #[test]
-fn the_crate_depends_on_the_harness_contract_0_2_0_and_the_agentic_contract_0_3_0() {
+fn the_crate_depends_on_the_harness_contract_0_3_0_and_the_agentic_contract_0_4_0() {
     for (name, version) in [(CONTRACT, CONTRACT_VERSION), (AGENTIC, AGENTIC_VERSION)] {
         let line = pin_line(name);
         assert!(line.contains(&format!("package = \"{name}\"")), "{line}");
@@ -56,7 +58,13 @@ fn the_crate_depends_on_the_harness_contract_0_2_0_and_the_agentic_contract_0_3_
 }
 
 #[test]
-fn the_lock_resolves_the_harness_contract_0_2_0_for_the_crate() {
+fn the_harness_contract_that_the_crate_is_built_with_is_the_0_3_0_one() {
+    let order = CompactOrder::new(Instructions::new("Summarize.").expect("instructions"));
+    assert_eq!(order.instructions().base(), "Summarize.");
+}
+
+#[test]
+fn the_lock_resolves_the_harness_contract_0_3_0_for_the_crate() {
     let package = lock_entry_of_the_crate();
     let dependency_prefix = format!(" \"{CONTRACT}");
     let suffix = package

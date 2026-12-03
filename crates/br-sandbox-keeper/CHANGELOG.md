@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+The public items that the keeper imports from the adapter are those of `br-runner-sandbox` 0.2.0. Nothing else changes.
+
+### Changed
+
+- `br-runner-sandbox` is 0.2.0 and the dev-dependency `br-agentic-harness-contract` is 0.3.0. New test `tests/contract_pin.rs` checks that the lock holds one copy of each.
+
 ## 0.2.1
 
 Upgrade from 0.2.0: no configuration change. At its first evaluation of a pool, keeper 0.2.1 may write the whole rendered template under `br-sandbox-keeper-template`, on a template hash that did not change. When it does, what the write is and does not do, what happens when it fails, and the limits are stated once, in the README of the crate, section "Upgrade from 0.2.0, and the template write of each pool".

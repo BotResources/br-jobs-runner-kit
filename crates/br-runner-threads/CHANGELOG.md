@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.0
+
+A Compaction entry of `br-llm-messages` 2.2 goes through the adapter of the thread access as any other entry. No change of the public surface of this crate.
+
+### Added
+
+- Tests `tests/compaction_entry.rs`: a Compaction entry added to an AI turn of which the adapter holds no state opens the AI turn and is queued as one entry chunk; the closing as `Completed` carries the seal of that one chunk and writes no whole message; the history port reports the entry `Stored` once that closing is confirmed; a read gives back a conversation that holds a Compaction as Threads holds it. The test double `MemoryThreads` already took any entry kind.
+
+### Changed
+
+- The dependencies are `br-agentic-contract` 0.4.0, `br-agentic-harness-contract` 0.3.0, `br-llm-messages` 2.2.0 and `contract-threads` 0.10.1. The pin test `tests/harness_contract_pin.rs` follows them. The README says how the harness stores a Compaction.
+
 ## 0.8.0
 
 The adapter of the history port of the harness depends on `br-agentic-harness-contract` 0.2.0. No source change of this crate; `ThreadAccessAdapter` now implements the history port of `br-agentic-harness-contract` 0.2.0, so a consumer moves to that contract version together with this crate.
