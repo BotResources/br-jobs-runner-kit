@@ -10,7 +10,7 @@ A run reads the context of its Job.
 
 ### Changed
 
-- The dependency on `br-runner-jobs-client` is 0.3.0 (per-crate pin), also in the dev-dependencies; the dev-dependencies `br-runner-jobs` and `contract-jobs` are 0.7.0 and 0.10.0. A runner on this version reads the triggers of version 3 only, through the durable `runner_jobs_trigger_v3_{runner_type}`: see the README of `br-runner-jobs-client` for the rolling update and the rollback. The live tests publish triggers and serve claims of version 3.
+- The dependency on `br-runner-jobs-client` is 0.3.0 (per-crate pin), also in the dev-dependencies; the dev-dependencies `br-runner-jobs` and `contract-jobs` are 0.7.0 and 0.10.0. `tests/dependencies.rs` follows the pin of `br-runner-jobs`. A runner on this version reads the triggers of version 3 only, through the durable `runner_jobs_trigger_v3_{runner_type}`: see the README of `br-runner-jobs-client` for the rolling update and the rollback. The live tests publish triggers and serve claims of version 3.
 
 ## 0.4.0
 

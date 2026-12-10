@@ -42,7 +42,7 @@ fn given_the_manifest_when_the_dev_dependencies_are_read_then_the_adapter_librar
         .find(|line| line.contains("package = \"br-runner-jobs\""))
         .expect("the adapter library");
     assert!(jobs.contains("tag = \"br-runner-jobs/v"), "{jobs}");
-    assert!(jobs.contains("version = \"0.6.0\""), "{jobs}");
+    assert!(jobs.contains("version = \"0.7.0\""), "{jobs}");
     assert!(dev.contains("features = [\"test-double\"]"));
 }
 
