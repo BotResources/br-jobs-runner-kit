@@ -1,7 +1,7 @@
 use std::time::Duration;
 
-use contract_jobs::runner::{ClaimV2, WIRE_VERSION_V2};
-use contract_jobs::runner_transport::claim_v2_subject;
+use contract_jobs::runner::{ClaimV3, WIRE_VERSION_V3};
+use contract_jobs::runner_transport::claim_v3_subject;
 use contract_jobs::segment::SubjectSegment;
 use uuid::Uuid;
 
@@ -12,7 +12,7 @@ use crate::backend::Backend;
 use crate::error::{Cause, Error};
 
 fn subject(runner_type: &str) -> String {
-    claim_v2_subject(&SubjectSegment::runner_type(runner_type).expect("segment"))
+    claim_v3_subject(&SubjectSegment::runner_type(runner_type).expect("segment"))
 }
 
 #[tokio::test]
@@ -34,8 +34,8 @@ async fn given_a_listener_when_claiming_then_the_request_is_the_wire_claim_and_t
         .map_err(|e| e.to_string())
         .expect("a reply");
     assert_eq!(reply, b"opaque reply");
-    let request: ClaimV2 = serde_json::from_slice(&listener.request().await).expect("a ClaimV2");
-    assert_eq!(request.version, WIRE_VERSION_V2);
+    let request: ClaimV3 = serde_json::from_slice(&listener.request().await).expect("a ClaimV3");
+    assert_eq!(request.version, WIRE_VERSION_V3);
     assert_eq!(request.instance_key, "pod-1");
     assert_eq!(request.claim_id, claim_id);
     assert_eq!(request.wait_ms, 1500);

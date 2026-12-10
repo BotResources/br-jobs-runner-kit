@@ -121,7 +121,7 @@ async fn check_fabric(fabric: &Fabric, wait: Duration) -> Result<(), Error> {
     })
     .await?;
     let created =
-        contract_jobs::cmd_job_create_v3_coords().map_err(|e| Error::invalid(e.to_string()))?;
+        contract_jobs::cmd_job_create_v4_coords().map_err(|e| Error::invalid(e.to_string()))?;
     let commands = format!("the stream {INTEGRATION_CMD}");
     within(wait, &commands, async {
         fabric

@@ -3,7 +3,7 @@ use std::time::Duration;
 
 use br_runner_connection::Connection;
 use contract_jobs::reason::Reason;
-use contract_jobs::runner::ClaimReplyV2;
+use contract_jobs::runner::ClaimReplyV3;
 use uuid::Uuid;
 
 use crate::backend::{Backend, TriggerSource};
@@ -146,7 +146,7 @@ impl JobsClient {
             ));
         }
         let run = value.get("run").filter(|run| !run.is_null()).cloned();
-        let reply: ClaimReplyV2 = match &run {
+        let reply: ClaimReplyV3 = match &run {
             Some(_) => {
                 let mut shell = value.clone();
                 if let Some(object) = shell.as_object_mut() {

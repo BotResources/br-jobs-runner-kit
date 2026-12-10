@@ -7,6 +7,7 @@ use uuid::Uuid;
 use crate::backend::Backend;
 use crate::graphql::WorkIds;
 use crate::mail::MailHandle;
+use crate::model::JobContext;
 
 pub struct WorkCore {
     pub(crate) backend: Arc<dyn Backend>,
@@ -15,6 +16,7 @@ pub struct WorkCore {
     pub(crate) parent_job_id: Uuid,
     pub(crate) initial_job_id: Uuid,
     pub(crate) passport_json: Value,
+    pub(crate) context: JobContext,
     pub(crate) queue_made: AtomicBool,
     pub(crate) book_made: AtomicBool,
 }

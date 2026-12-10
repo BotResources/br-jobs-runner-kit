@@ -5,14 +5,18 @@ use async_nats::jetstream::Message;
 use async_nats::jetstream::consumer::pull::{Config, MessagesErrorKind, Stream as Pulled};
 use async_nats::jetstream::consumer::{AckPolicy, DeliverPolicy};
 use contract_jobs::runner::TRIGGER_STREAM;
-use contract_jobs::runner_transport::trigger_v2_subject;
+use contract_jobs::runner_transport::trigger_v3_subject;
 use futures::StreamExt;
 
 use super::{Live, fail};
 use crate::backend::{BoxFuture, IncomingTrigger, TriggerDelivery, TriggerSource};
 use crate::error::Error;
 
-pub(super) const DURABLE_PREFIX: &str = "runner_jobs_trigger_";
+/// The durable of the version 3 triggers of a runner type. Its name carries
+/// the version: the durable of the version 2 triggers of an earlier release
+/// (`runner_jobs_trigger_{type}`) is another consumer, so Instances of both
+/// releases can run side by side during a rolling update.
+pub(super) const DURABLE_PREFIX: &str = "runner_jobs_trigger_v3_";
 
 struct Delivery(Message);
 
@@ -94,7 +98,7 @@ impl Live {
         let consumer = stream
             .create_consumer(Config {
                 durable_name: Some(self.trigger_durable()),
-                filter_subject: trigger_v2_subject(&self.segments.runner_type),
+                filter_subject: trigger_v3_subject(&self.segments.runner_type),
                 ack_policy: AckPolicy::Explicit,
                 ack_wait,
                 deliver_policy: DeliverPolicy::All,

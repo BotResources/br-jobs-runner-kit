@@ -11,13 +11,16 @@ use uuid::Uuid;
 use crate::backend::BoxFuture;
 use crate::endwait::{EndStore, EndWait};
 use crate::error::Error;
-use crate::model::{Content, ResultRef};
+use crate::model::{Content, JobContext, ResultRef, check_additions};
 use crate::queue::{QueueWriter, WriteEnd};
 use crate::work::WorkCore;
 
 pub use input::CreateChildInput;
 
 pub(crate) trait CallerPort: Send + Sync {
+    /// The context of the Job of the Work that the handle calls for.
+    fn work_context(&self) -> &JobContext;
+
     fn upload_payload(&self, job_id: Uuid, content: Content) -> Result<WriteEnd, Error>;
 
     fn create_child(&self, input: CreateChildInput) -> Result<WriteEnd, Error>;
@@ -49,7 +52,13 @@ impl CallerHandle {
         self.port.upload_payload(job_id, content)
     }
 
+    /// Hands over the create of a child Job. The keys that `input.context`
+    /// adds are checked first against the context of the Work, with the rules
+    /// and the reason codes of the jobs service: a refusal is `InvalidInput`
+    /// whose text starts with `invalid_context`, `context_conflict` or
+    /// `context_too_large`, and nothing is handed over.
     pub fn create_child(&self, input: CreateChildInput) -> Result<WriteEnd, Error> {
+        check_additions(self.port.work_context(), &input.context)?;
         self.port.create_child(input)
     }
 

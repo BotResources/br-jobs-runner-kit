@@ -1,7 +1,7 @@
 use serde_json::Value;
 use uuid::Uuid;
 
-use crate::model::{CallMode, PayloadForm};
+use crate::model::{CallMode, JobContext, PayloadForm};
 use crate::runner_type::RunnerType;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -14,6 +14,9 @@ pub struct CreateChildInput {
     pub config: Option<Value>,
     pub payload: PayloadForm,
     pub max_attempts: Option<i64>,
+    /// The keys that this creation adds to the context of the child Job. The
+    /// child starts with the context of the Job of the Work; empty adds none.
+    pub context: JobContext,
 }
 
 impl CreateChildInput {
@@ -32,6 +35,7 @@ impl CreateChildInput {
             config: None,
             payload,
             max_attempts: None,
+            context: JobContext::new(),
         }
     }
 }

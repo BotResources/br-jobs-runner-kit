@@ -160,7 +160,7 @@ async fn given_triggers_feeds_and_commands_in_use_then_the_only_durable_consumer
         .expect("feed");
     let mut seen = commands_on(
         &world,
-        contract_jobs::cmd_job_create_v3_coords().expect("coords"),
+        contract_jobs::cmd_job_create_v4_coords().expect("coords"),
     )
     .await;
     let command = create_command(Uuid::now_v7(), run_id);

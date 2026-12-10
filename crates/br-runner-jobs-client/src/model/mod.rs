@@ -1,5 +1,8 @@
+mod context;
 mod outgoing;
 
+pub use context::JobContext;
+pub(crate) use context::check_additions;
 pub use outgoing::*;
 
 use serde_json::Value;

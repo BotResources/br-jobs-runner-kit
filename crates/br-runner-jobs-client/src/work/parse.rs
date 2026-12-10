@@ -1,13 +1,13 @@
 use br_core_auth::Passport;
 use contract_jobs::command_v3::{CallMode as WireMode, Payload};
-use contract_jobs::runner::TriggerV2;
+use contract_jobs::runner::TriggerV3;
 use serde_json::{Map, Value};
 use uuid::Uuid;
 
 use crate::error::Error;
-use crate::model::{CallMode, Content, ContentAttachment, PayloadForm, Restart};
+use crate::model::{CallMode, Content, ContentAttachment, JobContext, PayloadForm, Restart};
 
-const KNOWN: [&str; 13] = [
+const KNOWN: [&str; 14] = [
     "version",
     "run_id",
     "job_id",
@@ -15,6 +15,7 @@ const KNOWN: [&str; 13] = [
     "parent_job_id",
     "initial_job_id",
     "passport",
+    "context",
     "triggered_by",
     "config",
     "payload",
@@ -31,6 +32,7 @@ pub(crate) struct Parsed {
     pub initial_job_id: Uuid,
     pub passport: Passport,
     pub passport_json: Value,
+    pub context: JobContext,
     pub triggered_by: Option<Uuid>,
     pub config: Option<Value>,
     pub payload: Option<PayloadForm>,
@@ -80,7 +82,7 @@ fn payload_form(payload: Payload) -> PayloadForm {
     }
 }
 
-fn call_mode(trigger: &TriggerV2) -> Result<Option<CallMode>, String> {
+fn call_mode(trigger: &TriggerV3) -> Result<Option<CallMode>, String> {
     match (trigger.mode, trigger.caller_address) {
         (None, _) => Ok(None),
         (Some(WireMode::Sync), _) => Ok(Some(CallMode::Sync)),
@@ -110,7 +112,7 @@ pub(crate) fn trigger(value: Value) -> Result<Parsed, Unreadable> {
         .filter(|(key, _)| !KNOWN.contains(&key.as_str()))
         .map(|(key, value)| (key.clone(), value.clone()))
         .collect();
-    let wire: TriggerV2 = serde_json::from_value(value)
+    let wire: TriggerV3 = serde_json::from_value(value)
         .map_err(|e| failed(Error::unreadable_json("the trigger", &e)))?;
     let passport: Passport = serde_json::from_value(wire.passport.clone())
         .map_err(|_| unreadable("the Passport of the trigger cannot be read".to_owned()))?;
@@ -123,6 +125,7 @@ pub(crate) fn trigger(value: Value) -> Result<Parsed, Unreadable> {
         initial_job_id: wire.initial_job_id,
         passport,
         passport_json: wire.passport,
+        context: wire.context,
         triggered_by: wire.triggered_by,
         config: wire.config,
         payload: wire.payload.map(payload_form),

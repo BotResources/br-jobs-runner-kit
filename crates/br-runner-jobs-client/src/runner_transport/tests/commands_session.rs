@@ -47,7 +47,7 @@ async fn given_a_create_whose_outcome_comes_between_two_attempts_then_the_next_a
     let live = live(&world, "analyst", "pod-1").await;
     let mut seen = commands_on(
         &world,
-        contract_jobs::cmd_job_create_v3_coords().expect("coords"),
+        contract_jobs::cmd_job_create_v4_coords().expect("coords"),
     )
     .await;
     let command = create_command(Uuid::now_v7(), Uuid::now_v7());
@@ -167,7 +167,7 @@ async fn given_no_outcome_for_two_attempts_then_each_attempt_sends_and_an_outcom
     let live = live(&world, "analyst", "pod-1").await;
     let mut seen = commands_on(
         &world,
-        contract_jobs::cmd_job_create_v3_coords().expect("coords"),
+        contract_jobs::cmd_job_create_v4_coords().expect("coords"),
     )
     .await;
     let command = create_command(Uuid::now_v7(), Uuid::now_v7());
@@ -200,7 +200,7 @@ async fn given_an_outcome_wait_shorter_than_the_look_then_the_command_is_still_s
     let live = live(&world, "analyst", "pod-1").await;
     let mut seen = commands_on(
         &world,
-        contract_jobs::cmd_job_create_v3_coords().expect("coords"),
+        contract_jobs::cmd_job_create_v4_coords().expect("coords"),
     )
     .await;
     let command = create_command(Uuid::now_v7(), Uuid::now_v7());

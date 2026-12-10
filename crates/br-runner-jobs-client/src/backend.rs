@@ -9,8 +9,8 @@ use uuid::Uuid;
 use crate::arrival::ArrivalSettings;
 use crate::error::Error;
 use crate::model::{
-    AgentDeclaration, CallMode, CancelEvent, Failed, ItemArrived, ListedAgent, LogLevel, ModeEvent,
-    PayloadForm, PresenceStatus,
+    AgentDeclaration, CallMode, CancelEvent, Failed, ItemArrived, JobContext, ListedAgent,
+    LogLevel, ModeEvent, PayloadForm, PresenceStatus,
 };
 use crate::runner_type::RunnerType;
 
@@ -80,6 +80,7 @@ pub struct CreateChild {
     pub initial_job_id: Uuid,
     pub run_id: Uuid,
     pub max_attempts: Option<i64>,
+    pub context: JobContext,
 }
 
 impl std::fmt::Debug for CreateChild {
@@ -96,6 +97,7 @@ impl std::fmt::Debug for CreateChild {
             .field("initial_job_id", &self.initial_job_id)
             .field("run_id", &self.run_id)
             .field("max_attempts", &self.max_attempts)
+            .field("context", &self.context)
             .finish()
     }
 }

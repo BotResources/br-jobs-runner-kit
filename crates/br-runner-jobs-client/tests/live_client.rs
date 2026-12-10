@@ -12,9 +12,9 @@ use br_runner_jobs_client::{
 };
 use contract_jobs::dispatch_mode::{RunnerTypeDispatchMode, dispatch_mode_key};
 use contract_jobs::runner::{
-    CANCEL_BUCKET, CancelRun, ClaimReplyV2, LOG_STREAM, LogLine, TRIGGER_STREAM, WIRE_VERSION,
+    CANCEL_BUCKET, CancelRun, ClaimReplyV3, LOG_STREAM, LogLine, TRIGGER_STREAM, WIRE_VERSION,
 };
-use contract_jobs::runner_transport::{claim_v2_subject, run_cancel_key};
+use contract_jobs::runner_transport::{claim_v3_subject, run_cancel_key};
 use contract_jobs::segment::SubjectSegment;
 use futures::StreamExt;
 use live_standin::{Responder, publish_trigger, trigger};
@@ -68,7 +68,7 @@ async fn given_a_trigger_that_is_not_json_when_read_then_it_is_unreadable_and_re
         .triggers(Duration::from_secs(30))
         .await
         .expect("triggers");
-    let subject = contract_jobs::runner_transport::trigger_v2_subject(
+    let subject = contract_jobs::runner_transport::trigger_v3_subject(
         &SubjectSegment::runner_type("analyst").expect("segment"),
     );
     world
@@ -172,8 +172,8 @@ async fn given_a_listener_when_claiming_then_the_served_run_becomes_a_work_witho
     let world = World::ready().await;
     let client = client(&world).await;
     let (run_id, job_id) = (Uuid::now_v7(), Uuid::now_v7());
-    let reply = serde_json::to_vec(&ClaimReplyV2::served(trigger(run_id, job_id))).expect("json");
-    let subject = claim_v2_subject(&SubjectSegment::runner_type("analyst").expect("segment"));
+    let reply = serde_json::to_vec(&ClaimReplyV3::served(trigger(run_id, job_id))).expect("json");
+    let subject = claim_v3_subject(&SubjectSegment::runner_type("analyst").expect("segment"));
     let mut listener = Responder::start(&world.client, subject, Some(reply)).await;
     let work = client
         .claim(Uuid::now_v7(), Duration::from_millis(500))
@@ -181,6 +181,10 @@ async fn given_a_listener_when_claiming_then_the_served_run_becomes_a_work_witho
         .expect("a reply")
         .expect("a run");
     assert_eq!((work.run_id(), work.job_id()), (run_id, job_id));
+    assert_eq!(
+        work.context(),
+        &[("conversation".to_owned(), "c-1".to_owned())].into()
+    );
     assert!(work.ack().await.is_err());
     assert!(!listener.request().await.is_empty());
 }
@@ -190,14 +194,14 @@ async fn given_a_listener_when_claiming_then_the_served_run_becomes_a_work_witho
 async fn given_a_listener_with_nothing_to_serve_when_claiming_then_none() {
     let world = World::ready().await;
     let client = client(&world).await;
-    let reply = serde_json::to_vec(&ClaimReplyV2 {
-        version: contract_jobs::runner::WIRE_VERSION_V2,
+    let reply = serde_json::to_vec(&ClaimReplyV3 {
+        version: contract_jobs::runner::WIRE_VERSION_V3,
         run: None,
         reason: None,
         retry_after_ms: None,
     })
     .expect("json");
-    let subject = claim_v2_subject(&SubjectSegment::runner_type("analyst").expect("segment"));
+    let subject = claim_v3_subject(&SubjectSegment::runner_type("analyst").expect("segment"));
     let mut listener = Responder::start(&world.client, subject, Some(reply)).await;
     assert!(
         client
@@ -220,6 +224,7 @@ async fn given_cancel_orders_when_the_feed_is_read_then_replay_then_made_then_de
         serde_json::to_vec(&CancelRun {
             version: WIRE_VERSION,
             run_id,
+            cause: None,
         })
         .expect("json")
     };
