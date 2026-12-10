@@ -13,6 +13,7 @@ headings and is released under the tag `{library}/v{version}`.
 
 ### Changed
 
+- `br-runner-toolkit` 0.5.0 builds on `br-runner-jobs-client` 0.3.0 and `br-runner-jobs` 0.7.0: `RunContext::context` gives the context of the Job of the run, and a runner reads the triggers of version 3 only. See its changelog.
 - `br-runner-jobs` 0.7.0, `br-runner-as-node` 0.5.0 and `br-runner-as-tool` 0.5.0 build on `br-runner-jobs-client` 0.3.0: `JobSpec::with_context` and `RunnerTool::context` give the keys that a child Job adds to its context. See the changelog of each crate.
 - `Cargo.lock`: `serde_json` 1.0.157 and `serde` 1.0.230, for the advisories RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659 and the yanked `serde` 1.0.229.
 - `br-runner-jobs-client` 0.3.0 reads the work of version 3 of the jobs service (`contract-jobs` 0.10.0, jobs 0.11), which carries the context of the Job: `Work::context()`, a durable of version 3 named `runner_jobs_trigger_v3_{runner_type}` beside the version 2 durable of earlier releases, claims of version 3, and child Jobs created with `create.v4` with the keys that `CreateChildInput::context` adds, checked first with the rules and reason codes of jobs. `br-runner-model-calls` 0.3.0 adds `ModelCallContext::with_context_labels`, which never replaces a label of the host. The other crates of the workspace keep their released dependencies until their own release moves them, so `Cargo.lock` holds `contract-jobs` 0.8.0 and 0.10.0. See the changelog of each crate.

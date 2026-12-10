@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0
+
+A run reads the context of its Job.
+
+### Added
+
+- `RunContext::context()`: the context of the Job of the run, as jobs gave it, ids only, empty when the Job has none. Test in `tests/run_context.rs`.
+
+### Changed
+
+- The dependency on `br-runner-jobs-client` is 0.3.0 (per-crate pin), also in the dev-dependencies; the dev-dependencies `br-runner-jobs` and `contract-jobs` are 0.7.0 and 0.10.0. `tests/dependencies.rs` follows the pin of `br-runner-jobs`. A runner on this version reads the triggers of version 3 only, through the durable `runner_jobs_trigger_v3_{runner_type}`: see the README of `br-runner-jobs-client` for the rolling update and the rollback. The live tests publish triggers and serve claims of version 3.
+
 ## 0.4.0
 
 The library builds on `br-agentic-contract` 0.4.0. No change of the public surface of this crate.

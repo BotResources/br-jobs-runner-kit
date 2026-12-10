@@ -8,11 +8,11 @@ use br_runner_jobs_client::{JobsClient, PresenceStatus, WriteKind};
 use br_runner_toolkit::{HostEvent, HostRun, Settings, SettingsBuilder, TestHost};
 use contract_jobs::dispatch_mode::{DispatchMode, RunnerTypeDispatchMode, dispatch_mode_key};
 use contract_jobs::runner::{
-    ClaimReplyV2, ClaimV2, Presence, RunCompleted, RunnerStatus, STATUS_STREAM, TRIGGER_STREAM,
+    ClaimReplyV3, ClaimV3, Presence, RunCompleted, RunnerStatus, STATUS_STREAM, TRIGGER_STREAM,
     WIRE_VERSION,
 };
 use contract_jobs::runner_surface::{StartedRequest, SurfaceReply, started_subject};
-use contract_jobs::runner_transport::{RunnerStatusFact, claim_v2_subject, status_subject};
+use contract_jobs::runner_transport::{RunnerStatusFact, claim_v3_subject, status_subject};
 use contract_jobs::segment::SubjectSegment;
 use futures::StreamExt;
 use live_support::standin::{Responder, publish_trigger, trigger};
@@ -212,8 +212,8 @@ async fn given_a_served_claim_on_a_real_bus_when_the_test_host_runs_it_with_the_
     let world = World::ready().await;
     set_mode(&world, DispatchMode::Claim).await;
     let (run_id, job_id) = (Uuid::now_v7(), Uuid::now_v7());
-    let reply = serde_json::to_vec(&ClaimReplyV2::served(trigger(run_id, job_id))).expect("json");
-    let subject = claim_v2_subject(&SubjectSegment::runner_type(RUNNER_TYPE).expect("segment"));
+    let reply = serde_json::to_vec(&ClaimReplyV3::served(trigger(run_id, job_id))).expect("json");
+    let subject = claim_v3_subject(&SubjectSegment::runner_type(RUNNER_TYPE).expect("segment"));
     let mut responder = Responder::start(&world.client, subject, Some(reply)).await;
     let mut started = started_stand_in(&world).await;
     let mut watch = world
@@ -231,7 +231,7 @@ async fn given_a_served_claim_on_a_real_bus_when_the_test_host_runs_it_with_the_
     let seen = presence_seen(&mut watch).await;
     assert_one_run_in_order(&world, run_id, &run, &seen).await;
     assert_started_request(&mut started, run_id).await;
-    let request: ClaimV2 = serde_json::from_slice(&responder.request().await).expect("a claim");
+    let request: ClaimV3 = serde_json::from_slice(&responder.request().await).expect("a claim");
     assert_eq!(request.instance_key, "pod-1");
     let claim = position(
         &run.events,

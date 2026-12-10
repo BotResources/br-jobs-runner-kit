@@ -2,7 +2,8 @@ use std::sync::{Arc, Weak};
 
 use br_core_auth::Passport;
 use br_runner_jobs_client::{
-    AgentBook, CallerHandle, Content, DeliveryQueue, Error, LogLevel, MailHandle, Work, WriteEnd,
+    AgentBook, CallerHandle, Content, DeliveryQueue, Error, JobContext, LogLevel, MailHandle, Work,
+    WriteEnd,
 };
 use chrono::{DateTime, Utc};
 use uuid::Uuid;
@@ -54,6 +55,12 @@ impl RunContext {
 
     pub fn initial_job_id(&self) -> Uuid {
         self.work.initial_job_id()
+    }
+
+    /// The context of the Job of the run, as jobs gave it: ids only, empty
+    /// when the Job has none.
+    pub fn context(&self) -> &JobContext {
+        self.work.context()
     }
 
     pub fn passport(&self) -> &Passport {

@@ -5,8 +5,8 @@ The main loop of a runner with the jobs service. The importer gives a ready `Job
 ## Install
 
 ```toml
-br-runner-toolkit = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-toolkit", tag = "br-runner-toolkit/v0.4.0", version = "0.4.0" }
-br-runner-jobs-client = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-jobs-client", tag = "br-runner-jobs-client/v0.2.0", version = "0.2.0" }
+br-runner-toolkit = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-toolkit", tag = "br-runner-toolkit/v0.5.0", version = "0.5.0" }
+br-runner-jobs-client = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-jobs-client", tag = "br-runner-jobs-client/v0.3.0", version = "0.3.0" }
 br-runner-connection = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-connection", tag = "br-runner-connection/v0.1.1", version = "0.1.1" }
 br-graph-contract = { git = "https://github.com/BotResources/br-llm-graph-rs", package = "br-graph-contract", tag = "br-graph-contract/v0.1.0", version = "0.1.0" }
 br-agentic-contract = { git = "https://github.com/BotResources/br-llm-graph-rs", package = "br-agentic-contract", tag = "br-agentic-contract/v0.4.0", version = "0.4.0" }
@@ -170,7 +170,7 @@ For each Run the runner, in this order: registers the Run (a cancel order alread
 2. Never await the lookup inside `create()` of a node. The executor reports an instance only after `create()` has returned, so such a call waits until the Run is cancelled. Call it from the task of the instance after `create()` has returned.
 3. Between the end of the observations of the executor (or the abort of a drain) and the drop of the Run, the call returns `InstanceEnded`.
 
-A `RunContext` holds weak references to the delivery queue and the agent book: author code cannot keep a Run alive with it, and `agent_book`, `caller_handle`, `plan_declared` and `step_started` return an error after the Run ended. Its other calls (the ids, `passport`, `payload`, `log`, `mail_handle`) go on working.
+A `RunContext` holds weak references to the delivery queue and the agent book: author code cannot keep a Run alive with it, and `agent_book`, `caller_handle`, `plan_declared` and `step_started` return an error after the Run ended. Its other calls (the ids, `passport`, `context`, `payload`, `log`, `mail_handle`) go on working. `context` is the context of the Job of the Run, as jobs gave it: ids only, empty when the Job has none.
 
 A lifecycle hook (`RunnerBuilder::with_lifecycle_hook`, built with `lifecycle_hook`) runs once for each instance when the end event of that instance is handled (its result, its failure, its refusal or its cancel), with an `InstanceEnded`: the instance id, the node name and the agents the book of the Run holds for that node. The Run is not settled until the executor has reported all its instances (the executor tells its outcome to its observer through a channel and returns before the observer has read it, so when the executor returned the runner gives the observer one turn of the scheduler; if the last observations have still not all arrived, it logs one warning and waits for them) and every hook has returned: an instance reported late, after the executor returned, is still held by the lookup, and its hook is called with the agents of the live book and awaited. An instance reported after the drain aborted its Run is not held by the lookup; its hook is called with the agents the book held, and nothing waits for it. An instance reported after the executor panicked is held by the lookup until the Run is dropped, and the lookup answers `InstanceEnded` for it; its hook is called, and nothing waits for it.
 
