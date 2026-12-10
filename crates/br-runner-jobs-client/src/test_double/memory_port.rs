@@ -7,7 +7,7 @@ use crate::backend::BoxFuture;
 use crate::caller::{CallerPort, CreateChildInput};
 use crate::endwait::EndWait;
 use crate::error::Error;
-use crate::model::{Content, ResultRef};
+use crate::model::{Content, JobContext, ResultRef};
 use crate::queue::WriteEnd;
 
 pub(super) struct MemoryPort {
@@ -41,6 +41,10 @@ impl MemoryPort {
 }
 
 impl CallerPort for MemoryPort {
+    fn work_context(&self) -> &JobContext {
+        &self.shared.context
+    }
+
     fn upload_payload(&self, job_id: Uuid, content: Content) -> Result<WriteEnd, Error> {
         self.write(MemoryCall::Upload { job_id, content }, WriteCall::Upload)
     }

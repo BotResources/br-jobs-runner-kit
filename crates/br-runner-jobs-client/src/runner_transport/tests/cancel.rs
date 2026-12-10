@@ -13,6 +13,7 @@ fn order(run_id: Uuid) -> Vec<u8> {
     serde_json::to_vec(&CancelRun {
         version: WIRE_VERSION,
         run_id,
+        cause: None,
     })
     .expect("json")
 }

@@ -247,3 +247,31 @@ async fn given_a_cloned_handle_then_it_shares_the_script_and_the_record() {
         }]
     );
 }
+
+#[tokio::test]
+async fn given_a_work_context_when_a_create_gives_a_held_key_another_value_then_context_conflict_and_no_call()
+ {
+    let held = [("conversation".to_owned(), "c-1".to_owned())].into();
+    let (caller, script) = br_runner_jobs_client::test_double::memory_caller_with_context(held);
+    let mut conflicting = input(1);
+    conflicting.context = [("conversation".to_owned(), "c-2".to_owned())].into();
+    match caller.create_child(conflicting) {
+        Err(Error::InvalidInput(text)) => {
+            assert!(text.starts_with("context_conflict: "), "{text}");
+            assert!(!text.contains("c-1") && !text.contains("c-2"), "{text}");
+        }
+        Err(other) => panic!("{other:?}"),
+        Ok(_) => panic!("handed over"),
+    }
+    assert!(script.calls().is_empty());
+    let mut same = input(2);
+    same.context = [
+        ("conversation".to_owned(), "c-1".to_owned()),
+        ("application".to_owned(), "a-1".to_owned()),
+    ]
+    .into();
+    within(caller.create_child(same.clone()).expect("handed over"))
+        .await
+        .expect("delivered");
+    assert_eq!(script.calls(), vec![MemoryCall::Create(same)]);
+}

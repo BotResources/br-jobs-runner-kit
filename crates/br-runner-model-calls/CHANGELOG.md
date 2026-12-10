@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+The entries of the context of a Job as labels of the records.
+
+### Added
+
+- `ModelCallContext::with_context_labels(entries)`: adds each entry as a label unless a label with its key is set already. It never replaces a label, so a label that the host sets itself (`runner`, `role`) keeps its value whatever the context holds and whatever the order of the calls. `with_label` is unchanged and still replaces. Tests in `tests/context_labels.rs`.
+
 ## 0.2.0
 
 The envelope gives the capabilities of the wrapped client.

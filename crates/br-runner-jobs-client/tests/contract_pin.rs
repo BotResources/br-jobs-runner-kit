@@ -5,7 +5,10 @@ const LOCK: &str = include_str!("../../../Cargo.lock");
 mod lock_closure;
 
 /// (package, version) of the pins that this release moved.
-const PINS: &[(&str, &str)] = &[("br-agentic-contract", "0.4.0")];
+const PINS: &[(&str, &str)] = &[
+    ("br-agentic-contract", "0.4.0"),
+    ("contract-jobs", "0.10.0"),
+];
 
 #[test]
 fn the_manifest_pins_each_moved_dependency_by_package_and_version() {

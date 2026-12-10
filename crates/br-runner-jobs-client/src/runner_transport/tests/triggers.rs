@@ -1,7 +1,7 @@
 use std::time::Duration;
 
 use async_nats::jetstream::consumer::{AckPolicy, DeliverPolicy};
-use contract_jobs::runner::{TRIGGER_STREAM, TriggerV2};
+use contract_jobs::runner::{TRIGGER_STREAM, TriggerV3};
 use contract_jobs::runner_transport::trigger_subject;
 use contract_jobs::segment::SubjectSegment;
 use uuid::Uuid;
@@ -32,8 +32,8 @@ async fn nothing_comes(source: &mut Box<dyn TriggerSource>) {
     );
 }
 
-fn decoded(incoming: &IncomingTrigger) -> TriggerV2 {
-    serde_json::from_slice(&incoming.raw).expect("the raw trigger is a TriggerV2")
+fn decoded(incoming: &IncomingTrigger) -> TriggerV3 {
+    serde_json::from_slice(&incoming.raw).expect("the raw trigger is a TriggerV3")
 }
 
 async fn consumer_info(world: &World, runner_type: &str) -> async_nats::jetstream::consumer::Info {
@@ -229,7 +229,7 @@ async fn given_a_durable_with_another_configuration_when_opening_then_it_converg
     assert_eq!(config.max_deliver, -1);
     assert_eq!(
         config.filter_subject,
-        contract_jobs::runner_transport::trigger_v2_subject(&segment)
+        contract_jobs::runner_transport::trigger_v3_subject(&segment)
     );
     assert!(matches!(config.ack_policy, AckPolicy::Explicit));
     assert!(matches!(config.deliver_policy, DeliverPolicy::All));
@@ -290,4 +290,54 @@ async fn given_an_open_source_when_the_stream_is_deleted_then_next_ends_with_a_t
         Err(other) => panic!("{other:?}"),
         Ok(_) => panic!("a trigger came"),
     }
+}
+
+#[tokio::test]
+#[ignore = "needs nats-server -js on the path"]
+async fn given_the_version_2_durable_of_an_earlier_release_when_opening_then_a_v3_durable_is_made_beside_it_and_reads_v3_only()
+ {
+    let world = World::ready().await;
+    let live = live(&world, "analyst", "pod-1").await;
+    let segment = SubjectSegment::runner_type("analyst").expect("segment");
+    let stream = world.js.get_stream(TRIGGER_STREAM).await.expect("stream");
+    let v2_filter = contract_jobs::runner_transport::trigger_v2_subject(&segment);
+    stream
+        .create_consumer(async_nats::jetstream::consumer::pull::Config {
+            durable_name: Some("runner_jobs_trigger_analyst".to_owned()),
+            filter_subject: v2_filter.clone(),
+            ack_policy: AckPolicy::Explicit,
+            ..Default::default()
+        })
+        .await
+        .expect("the durable of an earlier release");
+    let mut source = live
+        .open_triggers(ACK_WAIT)
+        .await
+        .map_err(|e| e.to_string())
+        .expect("opened");
+    assert_eq!(DURABLE_PREFIX, "runner_jobs_trigger_v3_");
+    let mine = consumer_info(&world, "analyst").await.config;
+    assert_eq!(
+        mine.filter_subject,
+        contract_jobs::runner_transport::trigger_v3_subject(&segment)
+    );
+    let mut earlier: async_nats::jetstream::consumer::PullConsumer = stream
+        .get_consumer("runner_jobs_trigger_analyst")
+        .await
+        .expect("the earlier durable is still there");
+    assert_eq!(
+        earlier.info().await.expect("info").config.filter_subject,
+        v2_filter
+    );
+    world
+        .js
+        .publish(v2_filter, b"{}".to_vec().into())
+        .await
+        .expect("sent")
+        .await
+        .expect("stored");
+    nothing_comes(&mut source).await;
+    let sent = trigger(Uuid::now_v7(), Uuid::now_v7());
+    publish_trigger(&world.js, "analyst", &sent).await;
+    assert_eq!(decoded(&next(&mut source).await), sent);
 }

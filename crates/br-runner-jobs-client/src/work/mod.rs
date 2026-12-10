@@ -16,7 +16,9 @@ use uuid::Uuid;
 use crate::backend::{Backend, ChildCommand, LogRecord, TriggerDelivery};
 use crate::error::Error;
 use crate::graphql;
-use crate::model::{CallMode, Content, LogLevel, PayloadForm, Restart, ResultRef, SavedState};
+use crate::model::{
+    CallMode, Content, JobContext, LogLevel, PayloadForm, Restart, ResultRef, SavedState,
+};
 use crate::queue::{DeliveryQueue, QueueSettings, WriteEnd};
 
 pub use core::WorkCore;
@@ -69,6 +71,7 @@ impl Work {
                 parent_job_id: parsed.parent_job_id,
                 initial_job_id: parsed.initial_job_id,
                 passport_json: parsed.passport_json,
+                context: parsed.context,
                 queue_made: AtomicBool::new(false),
                 book_made: AtomicBool::new(false),
             }),
@@ -119,6 +122,12 @@ impl Work {
 
     pub fn passport(&self) -> &Passport {
         &self.passport
+    }
+
+    /// The context of the Job, as the work carries it: empty when the Job
+    /// has none.
+    pub fn context(&self) -> &JobContext {
+        &self.core.context
     }
 
     pub fn triggered_by(&self) -> Option<Uuid> {

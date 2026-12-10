@@ -1,13 +1,13 @@
 use std::time::Duration;
 
 use contract_jobs::reason::Reason;
-use contract_jobs::runner::{ClaimV2, WIRE_VERSION_V2};
+use contract_jobs::runner::{ClaimV3, WIRE_VERSION_V3};
 use contract_jobs::runner_surface::{
     AgentDeclaration as WireAgent, AgentState, ListAgents, ListAgentsReply, MarkRead,
     RegisterAgents, SURFACE_WIRE_VERSION, StartedRequest, SurfaceReason, SurfaceReply,
     list_agents_subject, mark_read_subject, register_agents_subject, started_subject,
 };
-use contract_jobs::runner_transport::claim_v2_subject;
+use contract_jobs::runner_transport::claim_v3_subject;
 use serde::Serialize;
 use uuid::Uuid;
 
@@ -57,14 +57,14 @@ impl Live {
         claim_id: Uuid,
         claim_wait: Duration,
     ) -> Result<Vec<u8>, Error> {
-        let body = encode(&ClaimV2 {
-            version: WIRE_VERSION_V2,
+        let body = encode(&ClaimV3 {
+            version: WIRE_VERSION_V3,
             instance_key: self.instance_key.clone(),
             claim_id,
             wait_ms: millis(claim_wait),
         })?;
         self.request(
-            claim_v2_subject(&self.segments.runner_type),
+            claim_v3_subject(&self.segments.runner_type),
             body,
             claim_wait.saturating_add(self.reply_wait),
             Operation::Claim,

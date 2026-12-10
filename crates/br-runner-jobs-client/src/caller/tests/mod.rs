@@ -233,3 +233,39 @@ async fn given_hand_overs_when_the_handle_returns_then_the_writes_are_already_in
         .await
         .expect("drained");
 }
+
+#[tokio::test]
+async fn given_a_create_that_adds_keys_when_it_is_handed_over_then_the_create_carries_them() {
+    let fixture = fixture().await;
+    let handle = fixture.book.caller_handle();
+    let mut wanted = input(300, 301);
+    wanted.context = [("application".to_owned(), "a-1".to_owned())].into();
+    handle
+        .create_child(wanted)
+        .expect("handed over")
+        .await
+        .expect("delivered");
+    let ChildCommand::Create(create) = commands(&fixture).remove(0) else {
+        panic!("a create is expected");
+    };
+    assert_eq!(
+        create.context,
+        [("application".to_owned(), "a-1".to_owned())].into()
+    );
+}
+
+#[tokio::test]
+async fn given_a_create_whose_context_breaks_a_rule_when_it_is_handed_over_then_invalid_input_and_nothing_is_sent()
+ {
+    let fixture = fixture().await;
+    let handle = fixture.book.caller_handle();
+    let mut wanted = input(300, 301);
+    wanted.context = [("Bad-Key".to_owned(), "v".to_owned())].into();
+    match handle.create_child(wanted) {
+        Err(Error::InvalidInput(text)) => assert!(text.starts_with("invalid_context: "), "{text}"),
+        Err(other) => panic!("{other:?}"),
+        Ok(_) => panic!("handed over"),
+    }
+    tokio::time::sleep(Duration::from_millis(50)).await;
+    assert!(commands(&fixture).is_empty());
+}

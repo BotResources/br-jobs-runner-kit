@@ -75,6 +75,7 @@ pub fn create(job: u128, command: u128) -> Write {
         initial_job_id: id(INITIAL),
         run_id: id(RUN),
         max_attempts: None,
+        context: crate::JobContext::new(),
     })
 }
 

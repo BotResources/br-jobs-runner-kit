@@ -9,7 +9,7 @@ The library is mechanism: it knows no price, no quota and no consuming service. 
 ## Install
 
 ```toml
-br-runner-model-calls = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-model-calls", tag = "br-runner-model-calls/v0.2.0", version = "0.2.0" }
+br-runner-model-calls = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-model-calls", tag = "br-runner-model-calls/v0.3.0", version = "0.3.0" }
 ```
 
 It builds on `br-llm-clients-core` 0.6.0 (tag `br-llm-clients-core/v0.6.0`, the tag of the rest of the kit) and `br-llm-clients-common-call` 0.4, which gives the `ObservedClient`, `RawUsageCell` and `CallEndpoint` that this crate re-exports. The bus is reached through the `Fabric` of `br-util-nats-fabric` 0.1.0 that the host gives.
@@ -157,7 +157,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 | Item | Role |
 |---|---|
-| `ModelCallContext` | `new(job_id, run_id, attempt, initial_job_id)`, `with_user`, `with_label`: what the host knows about the work of one trigger. Carried as given, checked by nobody. |
+| `ModelCallContext` | `new(job_id, run_id, attempt, initial_job_id)`, `with_user`, `with_label` (replaces a label with the same key), `with_context_labels` (adds the entries of the context of the Job as labels and never replaces a label, so the labels the host sets, such as `runner` and `role`, keep their value): what the host knows about the work of one trigger. Carried as given, checked by nobody. |
 | `RecordCommand` | The seam the host implements once per consuming contract: `type Payload: Serialize + Send + Sync`, `coords() -> &CommandCoords`, `command(&ModelCallRecord) -> IntegrationCommand<Payload>`. The host sets the command id to the call id. Called once per record, in a task of its own. |
 | `PublishSettings` | Attempts, wait of one attempt, first pause (doubling). `default()`: 3 attempts, 2 s, 200 ms. `new` refuses zero attempts or a zero wait with `SettingsError`. |
 | `ModelCallRecorder` | `new(Fabric, impl RecordCommand, PublishSettings)`, `wrap(Arc<dyn ObservedClient>, ModelCallContext) -> MeteredClient`, `published()`, `failed_publishes()`, `flush(wait) -> usize`. One per runner; a clone shares it. |

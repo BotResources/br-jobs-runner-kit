@@ -1,6 +1,6 @@
 use async_nats::jetstream::Context;
-use contract_jobs::runner::{TriggerV2, WIRE_VERSION_V2};
-use contract_jobs::runner_transport::trigger_v2_subject;
+use contract_jobs::runner::{TriggerV3, WIRE_VERSION_V3};
+use contract_jobs::runner_transport::trigger_v3_subject;
 use contract_jobs::segment::SubjectSegment;
 use futures::StreamExt;
 use serde_json::{Value, json};
@@ -58,15 +58,16 @@ pub fn service_passport() -> Value {
     })
 }
 
-pub fn trigger(run_id: Uuid, job_id: Uuid) -> TriggerV2 {
-    TriggerV2 {
-        version: WIRE_VERSION_V2,
+pub fn trigger(run_id: Uuid, job_id: Uuid) -> TriggerV3 {
+    TriggerV3 {
+        version: WIRE_VERSION_V3,
         run_id,
         job_id,
         attempt: 1,
         parent_job_id: job_id,
         initial_job_id: job_id,
         passport: service_passport(),
+        context: [("conversation".to_owned(), "c-1".to_owned())].into(),
         triggered_by: None,
         config: None,
         payload: None,
@@ -76,10 +77,10 @@ pub fn trigger(run_id: Uuid, job_id: Uuid) -> TriggerV2 {
     }
 }
 
-pub async fn publish_trigger(js: &Context, runner_type: &str, trigger: &TriggerV2) {
+pub async fn publish_trigger(js: &Context, runner_type: &str, trigger: &TriggerV3) {
     let segment = SubjectSegment::runner_type(runner_type).expect("a segment");
     js.publish(
-        trigger_v2_subject(&segment),
+        trigger_v3_subject(&segment),
         serde_json::to_vec(trigger).expect("json").into(),
     )
     .await

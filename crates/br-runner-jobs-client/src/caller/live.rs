@@ -7,7 +7,7 @@ use crate::backend::{BoxFuture, CreateChild};
 use crate::endwait::{EndStore, EndWait};
 use crate::error::Error;
 use crate::graphql;
-use crate::model::{Content, ResultRef};
+use crate::model::{Content, JobContext, ResultRef};
 use crate::queue::{QueueWriter, Write, WriteEnd};
 use crate::work::WorkCore;
 
@@ -18,6 +18,10 @@ pub(super) struct Live {
 }
 
 impl CallerPort for Live {
+    fn work_context(&self) -> &JobContext {
+        &self.core.context
+    }
+
     fn upload_payload(&self, job_id: Uuid, content: Content) -> Result<WriteEnd, Error> {
         Ok(self.writer.hand_over(Write::Upload { job_id, content }))
     }
@@ -36,6 +40,7 @@ impl CallerPort for Live {
             initial_job_id: core.initial_job_id,
             run_id: core.run_id,
             max_attempts: input.max_attempts,
+            context: input.context,
         })))
     }
 

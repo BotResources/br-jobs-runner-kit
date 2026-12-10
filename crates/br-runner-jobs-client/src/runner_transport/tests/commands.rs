@@ -2,9 +2,8 @@ use std::time::Duration;
 
 use br_util_nats_fabric::{IntegrationCommand, command_subject};
 use contract_jobs::command::COMMAND_TYPE_CREATE;
-use contract_jobs::command_v3::{
-    CONTRACT_V3_SCHEMA_VERSION, CallMode as WireMode, CreateJobV3, Payload,
-};
+use contract_jobs::command_v3::{CallMode as WireMode, Payload};
+use contract_jobs::command_v4::{CONTRACT_V4_SCHEMA_VERSION, CreateJobV4};
 use contract_jobs::event_v2::{JobCreationRejectedV2, JobQueuedV2, RequesterRef};
 use serde_json::json;
 use uuid::Uuid;
@@ -35,6 +34,7 @@ pub(super) fn create_command(job_id: Uuid, run_id: Uuid) -> CreateChild {
         initial_job_id: Uuid::now_v7(),
         run_id,
         max_attempts: Some(2),
+        context: [("application".to_owned(), "a-1".to_owned())].into(),
     }
 }
 
@@ -52,7 +52,7 @@ async fn given_a_service_that_queues_when_creating_then_ok_and_the_command_is_th
     let live = live(&world, "analyst", "pod-1").await;
     let mut seen = commands_on(
         &world,
-        contract_jobs::cmd_job_create_v3_coords().expect("coords"),
+        contract_jobs::cmd_job_create_v4_coords().expect("coords"),
     )
     .await;
     let (job_id, run_id) = (Uuid::now_v7(), Uuid::now_v7());
@@ -67,13 +67,17 @@ async fn given_a_service_that_queues_when_creating_then_ok_and_the_command_is_th
         },
     );
     let service = async {
-        let envelope: IntegrationCommand<CreateJobV3> =
+        let envelope: IntegrationCommand<CreateJobV4> =
             serde_json::from_slice(&seen.request().await).expect("a wire command");
         assert_eq!(envelope.command_id, command_id);
         assert_eq!(envelope.command_type, COMMAND_TYPE_CREATE);
-        assert_eq!(envelope.version, CONTRACT_V3_SCHEMA_VERSION);
+        assert_eq!(envelope.version, CONTRACT_V4_SCHEMA_VERSION);
         assert_eq!(envelope.metadata.correlation_id, command_id);
-        let wire = envelope.payload;
+        assert_eq!(
+            envelope.payload.context,
+            Some([("application".to_owned(), "a-1".to_owned())].into())
+        );
+        let wire = envelope.payload.declaration;
         assert_eq!(
             (
                 wire.job_id,
@@ -126,7 +130,7 @@ async fn given_a_service_that_rejects_the_creation_when_creating_then_refused_wi
     let live = live(&world, "analyst", "pod-1").await;
     let mut seen = commands_on(
         &world,
-        contract_jobs::cmd_job_create_v3_coords().expect("coords"),
+        contract_jobs::cmd_job_create_v4_coords().expect("coords"),
     )
     .await;
     let command = create_command(Uuid::now_v7(), Uuid::now_v7());
@@ -169,7 +173,7 @@ async fn given_an_outcome_of_another_command_when_creating_then_it_is_not_taken_
     let live = super::live_with_wait(&world, "analyst", "pod-1", Duration::from_millis(600)).await;
     let mut seen = commands_on(
         &world,
-        contract_jobs::cmd_job_create_v3_coords().expect("coords"),
+        contract_jobs::cmd_job_create_v4_coords().expect("coords"),
     )
     .await;
     let command = create_command(Uuid::now_v7(), Uuid::now_v7());
@@ -196,6 +200,51 @@ async fn given_an_outcome_of_another_command_when_creating_then_it_is_not_taken_
     );
     match result.expect_err("no outcome of ours") {
         Error::Lost(failure) => assert_eq!(failure.cause, Cause::WaitFired),
+        other => panic!("{other:?}"),
+    }
+}
+
+#[tokio::test]
+#[ignore = "needs nats-server -js on the path"]
+async fn given_a_create_that_adds_no_key_when_creating_then_the_create_v4_payload_has_no_context() {
+    let world = World::ready().await;
+    let live = live(&world, "analyst", "pod-1").await;
+    let mut seen = commands_on(
+        &world,
+        contract_jobs::cmd_job_create_v4_coords().expect("coords"),
+    )
+    .await;
+    let mut command = create_command(Uuid::now_v7(), Uuid::now_v7());
+    command.context.clear();
+    let (command_id, job_id) = (command.command_id, command.job_id);
+    let service = async {
+        let raw: serde_json::Value =
+            serde_json::from_slice(&seen.request().await).expect("a wire command");
+        assert!(raw["payload"].get("context").is_none(), "{raw}");
+        publish_event(
+            &world.js,
+            &contract_jobs::evt_job_creation_rejected_v2_coords().expect("coords"),
+            command_id,
+            JobCreationRejectedV2 {
+                job_id,
+                parent_job_id: Uuid::now_v7(),
+                initial_job_id: Uuid::now_v7(),
+                reason_code: contract_jobs::event_v2::REASON_CONTEXT_CONFLICT.to_owned(),
+                message: "the key is held with another value".to_owned(),
+                params: None,
+            },
+        )
+        .await;
+    };
+    let (result, ()) = tokio::join!(
+        live.child_command(ChildCommand::Create(command), WAIT),
+        service
+    );
+    match result.expect_err("refused") {
+        Error::Refused(refusal) => {
+            assert_eq!(refusal.operation, Operation::Create);
+            assert_eq!(refusal.reason, crate::RefusalReason::ContextConflict);
+        }
         other => panic!("{other:?}"),
     }
 }

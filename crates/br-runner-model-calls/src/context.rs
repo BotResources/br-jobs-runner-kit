@@ -44,6 +44,25 @@ impl ModelCallContext {
         self
     }
 
+    /// Adds each entry as a label, unless a label with its key is set
+    /// already: it never replaces a label. Meant for the context of the Job
+    /// of the run, so that a label the host sets itself (`runner`, `role`)
+    /// keeps its value whatever the context holds and whatever the order of
+    /// the calls.
+    #[must_use]
+    pub fn with_context_labels<K, V>(mut self, entries: impl IntoIterator<Item = (K, V)>) -> Self
+    where
+        K: Into<String>,
+        V: Into<String>,
+    {
+        for (key, value) in entries {
+            self.labels
+                .entry(key.into())
+                .or_insert_with(|| value.into());
+        }
+        self
+    }
+
     pub fn job_id(&self) -> Uuid {
         self.job_id
     }

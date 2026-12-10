@@ -53,7 +53,7 @@ async fn given_a_trigger_source_when_the_bus_is_cut_then_it_goes_on_without_loss
         .expect("the source answers after a cut");
     survives_or_lost(&outcome);
     if let Ok(incoming) = outcome {
-        let wire: contract_jobs::runner::TriggerV2 =
+        let wire: contract_jobs::runner::TriggerV3 =
             serde_json::from_slice(&incoming.raw).expect("wire");
         assert_eq!(wire.run_id, run_id);
         incoming
@@ -82,6 +82,7 @@ async fn given_a_cancel_feed_when_the_bus_is_cut_then_it_goes_on_without_loss_or
     let body = serde_json::to_vec(&contract_jobs::runner::CancelRun {
         version: contract_jobs::runner::WIRE_VERSION,
         run_id,
+        cause: None,
     })
     .expect("json");
     world

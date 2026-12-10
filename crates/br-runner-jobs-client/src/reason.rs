@@ -102,6 +102,10 @@ reasons! {
     DuplicateActiveEntity => "duplicate_active_entity",
     MalformedPayload => "malformed_payload",
     MailNotYours => "mail_not_yours",
+    QuotaExhausted => "quota_exhausted",
+    ContextConflict => "context_conflict",
+    InvalidContext => "invalid_context",
+    ContextTooLarge => "context_too_large",
 }
 
 impl PartialEq for RefusalReason {
@@ -225,6 +229,10 @@ mod tests {
             contract_jobs::event_v2::REASON_CALLER_ADDRESS_NOT_HELD,
             contract_jobs::event_v2::REASON_CALLER_ADDRESS_NOT_OF_RUN,
             contract_jobs::event_v2::REASON_MAX_ATTEMPTS_ABOVE_CEILING,
+            contract_jobs::event_v2::REASON_QUOTA_EXHAUSTED,
+            contract_jobs::event_v2::REASON_CONTEXT_CONFLICT,
+            contract_jobs::event_v2::REASON_INVALID_CONTEXT,
+            contract_jobs::event_v2::REASON_CONTEXT_TOO_LARGE,
         ];
         words.extend(rejections.iter().map(|word| (*word).to_owned()));
         words

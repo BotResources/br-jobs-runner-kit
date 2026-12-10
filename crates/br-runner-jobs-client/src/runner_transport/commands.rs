@@ -6,6 +6,7 @@ use contract_jobs::command_v3::{
     CONTRACT_V3_SCHEMA_VERSION, CallMode as WireMode, CancelJobV3, CreateJobV3, FinishJobV3,
     InlineAttachment, Payload,
 };
+use contract_jobs::command_v4::{CONTRACT_V4_SCHEMA_VERSION, CreateJobV4};
 use serde::Serialize;
 use uuid::Uuid;
 
@@ -61,12 +62,13 @@ impl Live {
         &self,
         command_id: Uuid,
         command_type: &str,
+        schema_version: u8,
         payload: T,
     ) -> IntegrationCommand<T> {
         IntegrationCommand::new(
             command_id,
             command_type,
-            CONTRACT_V3_SCHEMA_VERSION,
+            schema_version,
             Utc::now(),
             EventMetadata::new(
                 Actor::Service(self.connection.service_account()),
@@ -108,7 +110,12 @@ impl Live {
                     acting_run_id: Some(run_id),
                     acting_instance_key: Some(self.instance_key.clone()),
                 };
-                let envelope = self.envelope(command_id, COMMAND_TYPE_FINISH, payload);
+                let envelope = self.envelope(
+                    command_id,
+                    COMMAND_TYPE_FINISH,
+                    CONTRACT_V3_SCHEMA_VERSION,
+                    payload,
+                );
                 self.session(
                     contract_jobs::cmd_job_finish_v3_coords(),
                     envelope,
@@ -129,7 +136,12 @@ impl Live {
                     acting_run_id: Some(run_id),
                     acting_instance_key: Some(self.instance_key.clone()),
                 };
-                let envelope = self.envelope(command_id, COMMAND_TYPE_CANCEL, payload);
+                let envelope = self.envelope(
+                    command_id,
+                    COMMAND_TYPE_CANCEL,
+                    CONTRACT_V3_SCHEMA_VERSION,
+                    payload,
+                );
                 self.session(
                     contract_jobs::cmd_job_cancel_v3_coords(),
                     envelope,
@@ -148,7 +160,7 @@ impl Live {
             CallMode::Sync => (WireMode::Sync, None),
             CallMode::Background { caller_address } => (WireMode::Background, Some(caller_address)),
         };
-        let payload = CreateJobV3 {
+        let declaration = CreateJobV3 {
             job_id: create.job_id,
             runner_type: create.runner_type.as_str().to_owned(),
             producer: self.runner_type.as_str().to_owned(),
@@ -167,9 +179,18 @@ impl Live {
             max_attempts: create.max_attempts,
             priority: None,
         };
-        let envelope = self.envelope(create.command_id, COMMAND_TYPE_CREATE, payload);
+        let payload = CreateJobV4 {
+            declaration,
+            context: (!create.context.is_empty()).then_some(create.context),
+        };
+        let envelope = self.envelope(
+            create.command_id,
+            COMMAND_TYPE_CREATE,
+            CONTRACT_V4_SCHEMA_VERSION,
+            payload,
+        );
         self.session(
-            contract_jobs::cmd_job_create_v3_coords(),
+            contract_jobs::cmd_job_create_v4_coords(),
             envelope,
             outcome_coords(
                 contract_jobs::evt_job_queued_v2_coords(),

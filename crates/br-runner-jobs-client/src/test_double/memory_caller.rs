@@ -8,7 +8,7 @@ use super::memory_port::MemoryPort;
 use crate::caller::{CallerHandle, CreateChildInput};
 use crate::endwait::EndStore;
 use crate::error::Error;
-use crate::model::{Content, ResultRef, SyncEnd};
+use crate::model::{Content, JobContext, ResultRef, SyncEnd};
 use crate::queue::WriteResult;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -56,6 +56,7 @@ pub(super) struct Script {
 }
 
 pub(super) struct Shared {
+    pub context: JobContext,
     pub script: Mutex<Script>,
     pub store: Mutex<Option<Arc<EndStore>>>,
 }
@@ -78,7 +79,14 @@ pub struct MemoryScript {
 }
 
 pub fn memory_caller() -> (CallerHandle, MemoryScript) {
+    memory_caller_with_context(JobContext::new())
+}
+
+/// A memory caller whose Work carries `context`: the keys that a create adds
+/// are checked against it.
+pub fn memory_caller_with_context(context: JobContext) -> (CallerHandle, MemoryScript) {
     let shared = Arc::new(Shared {
+        context,
         script: Mutex::new(Script::default()),
         store: Mutex::new(Some(Arc::new(EndStore::new()))),
     });

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0
+
+The work of version 3 of the jobs service, which carries the context of the Job, and the create of a child Job with a context. Built on `contract-jobs` 0.10.0 (jobs 0.11). Deploy jobs 0.11 first.
+
+### Changed
+
+- Breaking: the trigger feed reads `jobs.trigger.v3.{runner_type}` through a new durable, `runner_jobs_trigger_v3_{runner_type}`, beside the version 2 durable `runner_jobs_trigger_{runner_type}` of earlier releases, which this crate neither uses nor deletes. A claim is a `ClaimV3` on `jobs.claim.v3.{runner_type}`, answered with a `ClaimReplyV3`. The crate reads no work of version 2. See the README, section "Work of version 3 and its context", for the rolling update and the rollback.
+- Breaking: a child Job is created with `integration.cmd.jobs.job.create.v4` (`CreateJobV4`, envelope version 4); the making of the jobs client checks the command stream with the coordinates of `create.v4`.
+- Breaking: `CreateChild` has a new public field `context`; `CreateChildInput` (`#[non_exhaustive]`) has a new public field `context`, empty by default.
+- The dependency on `contract-jobs` is 0.10.0. `tests/contract_pin.rs` checks the pin and the one copy in the lock.
+
+### Added
+
+- `Work::context()` and `JobContext` (`BTreeMap<String, String>`): the context of the Job as the work carries it, empty when the Job has none. A context with a value that is not text makes the trigger or the claim reply `Unreadable`.
+- `CallerHandle::create_child` checks the keys that `CreateChildInput::context` adds against the context of the Work, with the rules and the reason codes of jobs (`invalid_context`, `context_conflict`, `context_too_large`): a refusal is `InvalidInput` whose text starts with the code, names a conflicting key and never a value, and nothing is handed over.
+- `RefusalReason::QuotaExhausted`, `ContextConflict`, `InvalidContext` and `ContextTooLarge`: the creation refusals that `contract-jobs` 0.10.0 names.
+- Test double: `trigger_json` gives a trigger of version 3 with an empty context; `trigger_json_with_context` gives one with a context; `memory_caller_with_context` gives a memory caller whose Work carries a context.
+
 ## 0.2.0
 
 The types of `br-agentic-contract` that this library names are those of `br-agentic-contract` 0.4.0. Nothing else changes.
