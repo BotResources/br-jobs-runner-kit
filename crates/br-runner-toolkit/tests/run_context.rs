@@ -248,3 +248,53 @@ async fn given_a_context_kept_after_the_run_ended_when_it_is_used_then_the_book_
     assert!(ended(context.plan_declared(vec!["a".to_owned()], None)));
     assert!(ended(context.step_started(0, "a", chrono::Utc::now())));
 }
+
+#[tokio::test(start_paused = true)]
+async fn given_a_trigger_with_a_context_when_the_run_starts_then_the_run_context_gives_that_context()
+ {
+    use br_runner_jobs_client::JobContext;
+    use br_runner_jobs_client::test_double::trigger_json_with_context;
+
+    let context: JobContext = [("conversation", "c-1"), ("application", "a-1")]
+        .into_iter()
+        .map(|(key, value)| (key.to_owned(), value.to_owned()))
+        .collect();
+    let jobs = ScriptedJobs::new(runner_type("analyst"), "i1");
+    push_mode(&jobs);
+    jobs.graphql_default(replies());
+    jobs.push_trigger(
+        serde_json::to_vec(
+            &trigger_json_with_context(
+                id(101),
+                id(201),
+                id(300),
+                id(400),
+                &passport(),
+                context.clone(),
+            )
+            .expect("trigger"),
+        )
+        .expect("bytes"),
+    );
+    let seen: Arc<Mutex<Option<JobContext>>> = Arc::default();
+    let read = Arc::clone(&seen);
+    let running = run(
+        &jobs,
+        |b| b,
+        1,
+        StartArgs::new(
+            single(Behavior::Result("x")),
+            run_start(move |input| {
+                let read = Arc::clone(&read);
+                async move {
+                    *read.lock().expect("lock") = Some(input.context.context().clone());
+                    Ok::<_, RunRefusal>(StartedRun::new(Flow::default(), vec!["work".to_owned()]))
+                }
+            }),
+            false,
+        ),
+    );
+    until(|| has_terminal(&jobs)).await;
+    running.stop().await;
+    assert_eq!(seen.lock().expect("lock").clone(), Some(context));
+}
