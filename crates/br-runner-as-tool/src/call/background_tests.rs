@@ -17,6 +17,7 @@ fn code(script_answer: Answer<WriteResult>) -> (RunnerToolCode, MemoryScript) {
         caller,
         config: None,
         max_attempts: None,
+        context: br_runner_jobs_client::JobContext::new(),
         kind: PayloadKind::Inline,
         keep: false,
         builder: None,

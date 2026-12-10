@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0
+
+The adapters build on `br-runner-jobs-client` 0.3.0, which reads the work of version 3 of jobs and its context. No change of the public surface of this crate.
+
+### Changed
+
+- The dependency on `br-runner-jobs-client` is 0.3.0 (per-crate pin), also in the dev-dependencies, and the dev-dependency `contract-jobs` is 0.10.0. The adapters and their tests run unchanged.
+
 ## 0.6.0
 
 The adapters meet the ports as `br-agentic-contract` 0.4.0 and `br-agentic-harness-contract` 0.3.0 state them. No change of the public surface of this crate.

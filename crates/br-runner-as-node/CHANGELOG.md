@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0
+
+A child Job made by the node can add keys to the context it inherits.
+
+### Added
+
+- `JobSpec::with_context(context)` and the field `JobSpec::context`: the keys that the child Job adds to the context it inherits from the Job of the run, ids only. Empty, the default, adds none. The create carries them; the caller handle of `br-runner-jobs-client` refuses a key of the run's context given another value. Tests in `tests/request.rs`.
+
+### Changed
+
+- The dependency on `br-runner-jobs-client` is 0.3.0 (per-crate pin), also in the dev-dependencies. `tests/contract_pin.rs` follows it.
+
 ## 0.4.0
 
 The library builds on `br-runner-jobs-client` 0.2.0, so a runner that uses it holds one copy of `br-agentic-contract` 0.4.0. No change of the public surface or of the behaviour.

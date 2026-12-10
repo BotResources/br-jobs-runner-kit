@@ -4,7 +4,7 @@ use std::sync::Arc;
 use br_agentic_contract::{Tool, ToolBlock};
 use br_llm_clients_core::{Parameters, ToolSpec};
 use br_llm_messages::{OpaqueJson, ToolName};
-use br_runner_jobs_client::{CallerHandle, Content, RunnerType};
+use br_runner_jobs_client::{CallerHandle, Content, JobContext, RunnerType};
 use serde_json::Value;
 
 use crate::author::{self, AuthorFailure, Payload, PayloadBuilder, ResultProcessor};
@@ -22,6 +22,7 @@ pub struct RunnerTool {
     caller: CallerHandle,
     config: Option<Value>,
     max_attempts: Option<i64>,
+    context: JobContext,
     kind: PayloadKind,
     keep: bool,
     builder: Option<PayloadBuilder>,
@@ -46,6 +47,7 @@ impl RunnerTool {
             caller,
             config: None,
             max_attempts: None,
+            context: JobContext::new(),
             kind: PayloadKind::Inline,
             keep: false,
             builder: None,
@@ -60,6 +62,14 @@ impl RunnerTool {
 
     pub fn max_attempts(mut self, max_attempts: i64) -> Self {
         self.max_attempts = Some(max_attempts);
+        self
+    }
+
+    /// The keys that every child Job of the tool adds to the context it
+    /// inherits from the Job of the run: ids only. A key of that context
+    /// given another value refuses the create (`context_conflict`).
+    pub fn context(mut self, context: JobContext) -> Self {
+        self.context = context;
         self
     }
 
@@ -100,6 +110,7 @@ impl RunnerTool {
             caller: self.caller,
             config: self.config,
             max_attempts: self.max_attempts,
+            context: self.context,
             kind: self.kind,
             keep: self.keep,
             builder: self.builder,

@@ -45,6 +45,7 @@ impl RunnerToolCode {
         );
         input.config = self.config.clone();
         input.max_attempts = self.max_attempts;
+        input.context = self.context.clone();
         self.caller.create_child(input).map_err(Stop::fault)
     }
 

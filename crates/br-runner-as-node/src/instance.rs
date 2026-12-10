@@ -106,6 +106,7 @@ fn hand_over<F: Fields>(
         payload,
     );
     input.config = spec.config;
+    input.context = spec.context;
     input.max_attempts = max_attempts;
     caller
         .create_child(input)

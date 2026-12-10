@@ -9,8 +9,8 @@ The node is of kind `programmatic` and of subkind `runner_call`. It is generic o
 ## Install
 
 ```toml
-br-runner-as-node = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-as-node", tag = "br-runner-as-node/v0.4.0", version = "0.4.0" }
-br-runner-jobs-client = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-jobs-client", tag = "br-runner-jobs-client/v0.2.0", version = "0.2.0" }
+br-runner-as-node = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-as-node", tag = "br-runner-as-node/v0.5.0", version = "0.5.0" }
+br-runner-jobs-client = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-jobs-client", tag = "br-runner-jobs-client/v0.3.0", version = "0.3.0" }
 br-graph-contract = { git = "https://github.com/BotResources/br-llm-graph-rs", package = "br-graph-contract", tag = "br-graph-contract/v0.1.0", version = "0.1.0" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -136,7 +136,7 @@ If an end and a removal of the create both come, the one the node sees first set
 
 The request function takes the state (`Arc<State<F>>`) and gives a `JobSpec` or an error. It may be async and cannot change the state. Its error is yours: no call is made and the event `Failed` carries it unchanged.
 
-`JobSpec::new(payload)` takes one of three forms, and `with_config(value)` adds the configuration:
+`JobSpec::new(payload)` takes one of three forms, `with_config(value)` adds the configuration, and `with_context(context)` the keys that the child Job adds to the context it inherits from the Job of the run (ids only; a key of that context given another value refuses the create):
 
 | `Payload` | What the node hands over |
 |---|---|

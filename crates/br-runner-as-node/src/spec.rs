@@ -1,4 +1,4 @@
-use br_runner_jobs_client::Content;
+use br_runner_jobs_client::{Content, JobContext};
 use serde_json::Value;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -17,6 +17,9 @@ pub enum Payload {
 pub struct JobSpec {
     pub payload: Payload,
     pub config: Option<Value>,
+    /// The keys that the child Job adds to the context it inherits from the
+    /// Job of the run: ids only. Empty adds none.
+    pub context: JobContext,
 }
 
 impl JobSpec {
@@ -24,12 +27,22 @@ impl JobSpec {
         Self {
             payload,
             config: None,
+            context: JobContext::new(),
         }
     }
 
     #[must_use]
     pub fn with_config(mut self, config: Value) -> Self {
         self.config = Some(config);
+        self
+    }
+
+    /// Sets the keys that the child Job adds to its context. Jobs gives the
+    /// child the context of the Job of the run itself; a key of it given
+    /// another value refuses the create (`context_conflict`).
+    #[must_use]
+    pub fn with_context(mut self, context: JobContext) -> Self {
+        self.context = context;
         self
     }
 }

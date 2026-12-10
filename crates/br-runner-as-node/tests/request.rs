@@ -223,3 +223,62 @@ async fn given_two_instances_of_one_node_when_they_run_then_each_makes_a_new_chi
         assert_eq!(create.command_id.get_version_num(), 7);
     }
 }
+
+#[tokio::test]
+async fn given_a_spec_with_a_context_when_the_instance_runs_then_the_create_carries_the_keys_it_adds()
+ {
+    let rig = rig();
+    let added: br_runner_jobs_client::JobContext = [("application".to_owned(), "a-1".to_owned())]
+        .into_iter()
+        .collect();
+    let given = added.clone();
+    let node = RunnerAsNode::new(
+        "ask",
+        runner_type(),
+        move |_state: Arc<State<Flow>>| {
+            let given = given.clone();
+            async move { Ok(JobSpec::new(Payload::Inline(content("inline"))).with_context(given)) }
+        },
+        |_state, outcome| {
+            let update = describe(&outcome);
+            async move { Ok::<_, Cause>(update) }
+        },
+        source_of(&rig.handle),
+    );
+    let mut run = start(&node, rig.token.view()).await;
+
+    run.give("q");
+    let create = the_create(&rig.script).await;
+
+    assert_eq!(create.context, added);
+    rig.script.end(
+        create.job_id,
+        Answer::Now(SyncEnd::Cancelled {
+            message: "x".to_owned(),
+        }),
+    );
+    update_of(run.event().await);
+}
+
+#[tokio::test]
+async fn given_a_spec_without_a_context_when_the_instance_runs_then_the_create_adds_no_key() {
+    let rig = rig();
+    let node = payload_node(
+        Payload::Inline(content("inline")),
+        None,
+        source_of(&rig.handle),
+    );
+    let mut run = start(&node, rig.token.view()).await;
+
+    run.give("q");
+    let create = the_create(&rig.script).await;
+
+    assert!(create.context.is_empty());
+    rig.script.end(
+        create.job_id,
+        Answer::Now(SyncEnd::Cancelled {
+            message: "x".to_owned(),
+        }),
+    );
+    update_of(run.event().await);
+}
