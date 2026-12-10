@@ -223,6 +223,38 @@ async fn given_options_of_the_author_when_the_create_is_made_then_it_carries_the
 }
 
 #[tokio::test]
+async fn given_a_context_of_the_author_when_the_create_is_made_then_it_carries_the_keys_it_adds() {
+    let (caller, script) = memory_caller();
+    let added: br_runner_jobs_client::JobContext = [("application".to_owned(), "a-1".to_owned())]
+        .into_iter()
+        .collect();
+    let tool = builder("analyst", ToolMode::Sync, caller)
+        .context(added.clone())
+        .build()
+        .expect("a tool");
+    let call = spawn_call(&tool, json!({}));
+    let create = create_of(&script).await;
+    script.end(create.job_id, Answer::Now(completed("ok")));
+    call.finished().await.expect("a tool result");
+
+    assert_eq!(create.context, added);
+}
+
+#[tokio::test]
+async fn given_no_context_of_the_author_when_the_create_is_made_then_it_adds_no_key() {
+    let (caller, script) = memory_caller();
+    let tool = builder("analyst", ToolMode::Sync, caller)
+        .build()
+        .expect("a tool");
+    let call = spawn_call(&tool, json!({}));
+    let create = create_of(&script).await;
+    script.end(create.job_id, Answer::Now(completed("ok")));
+    call.finished().await.expect("a tool result");
+
+    assert!(create.context.is_empty());
+}
+
+#[tokio::test]
 async fn given_a_wait_that_fails_when_the_create_ended_refused_in_the_same_moment_then_a_fault_and_no_cancel()
  {
     let (caller, script) = memory_caller();

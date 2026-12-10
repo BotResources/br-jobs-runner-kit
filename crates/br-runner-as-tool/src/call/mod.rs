@@ -23,6 +23,7 @@ pub(crate) struct RunnerToolCode {
     pub(crate) caller: CallerHandle,
     pub(crate) config: Option<Value>,
     pub(crate) max_attempts: Option<i64>,
+    pub(crate) context: br_runner_jobs_client::JobContext,
     pub(crate) kind: PayloadKind,
     pub(crate) keep: bool,
     pub(crate) builder: Option<PayloadBuilder>,

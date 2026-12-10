@@ -20,7 +20,7 @@ fn the_crate_depends_on_the_jobs_client_and_not_on_the_jobs_adapters() {
 fn the_crate_pins_the_agentic_contract_and_the_jobs_client_by_tag_and_version() {
     for (package, version) in [
         ("br-agentic-contract", "0.4.0"),
-        ("br-runner-jobs-client", "0.2.0"),
+        ("br-runner-jobs-client", "0.3.0"),
     ] {
         let line = MANIFEST
             .lines()

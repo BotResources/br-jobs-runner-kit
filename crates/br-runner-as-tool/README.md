@@ -7,8 +7,8 @@ The calling runner is the runner whose agentic node calls the tool. The called r
 ## Install
 
 ```toml
-br-runner-as-tool = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-as-tool", tag = "br-runner-as-tool/v0.4.0", version = "0.4.0" }
-br-runner-jobs-client = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-jobs-client", tag = "br-runner-jobs-client/v0.2.0", version = "0.2.0" }
+br-runner-as-tool = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-as-tool", tag = "br-runner-as-tool/v0.5.0", version = "0.5.0" }
+br-runner-jobs-client = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-jobs-client", tag = "br-runner-jobs-client/v0.3.0", version = "0.3.0" }
 br-agentic-contract = { git = "https://github.com/BotResources/br-llm-graph-rs", package = "br-agentic-contract", tag = "br-agentic-contract/v0.4.0", version = "0.4.0" }
 br-llm-clients-core = { git = "https://github.com/BotResources/br-llm-clients-rs", package = "br-llm-clients-core", tag = "br-llm-clients-core/v0.6.0", version = "0.6.0" }
 br-llm-messages = { git = "https://github.com/BotResources/br-llm-messages-rs", package = "br-llm-messages", tag = "br-llm-messages/v2.2.0", version = "2.2.0" }
@@ -60,6 +60,7 @@ The other two examples are in `examples/` and run in the tests: `background_tool
 |---|---|
 | `RunnerTool::new(runner_type, name, description, parameters, mode, caller)` | The required inputs. `runner_type` is the `RunnerType` of `br-runner-jobs-client`, `name` is a `ToolName`, `parameters` are the `Parameters` of `br-llm-clients-core`, `caller` is the `CallerHandle` of the run. |
 | `.config(value)`, `.max_attempts(count)` | The configuration of the child Job and the count of Runs that jobs may make for it. Both go to the create as given. |
+| `.context(context)` | The keys that every child Job adds to the context it inherits from the Job of the run, ids only. A key of that context given another value refuses the create. |
 | `.payload_kind(kind)`, `.keep_result(flag)` | `PayloadKind::Inline` (default) or `PayloadKind::Kept`; the keep flag of the Result read (default off). |
 | `.payload_builder(function)`, `.result_processor(function)` | The two async functions of the author. |
 | `.build()` | Gives the `Tool`, or a `RunnerToolError`. |

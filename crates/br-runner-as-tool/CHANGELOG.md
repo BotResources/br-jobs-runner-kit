@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.0
+
+The child Jobs of a tool can add keys to the context they inherit.
+
+### Added
+
+- `RunnerTool::context(context)`: the keys that every child Job of the tool adds to the context it inherits from the Job of the run, ids only. Without it the create adds none. The caller handle of `br-runner-jobs-client` refuses a key of the run's context given another value. Tests in `tests/sync_waits.rs`.
+
+### Changed
+
+- The dependency on `br-runner-jobs-client` is 0.3.0 (per-crate pin), also in the dev-dependencies. `tests/dependencies.rs` follows it.
+
 ## 0.4.0
 
 The library builds on `br-agentic-contract` 0.4.0 and `br-runner-jobs-client` 0.2.0. No change of the public surface of this crate.
