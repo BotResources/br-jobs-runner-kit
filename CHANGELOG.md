@@ -13,6 +13,7 @@ headings and is released under the tag `{library}/v{version}`.
 
 ### Changed
 
+- `Cargo.lock`: `serde_json` 1.0.157 and `serde` 1.0.230, for the advisories RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659 and the yanked `serde` 1.0.229.
 - `br-runner-jobs-client` 0.3.0 reads the work of version 3 of the jobs service (`contract-jobs` 0.10.0, jobs 0.11), which carries the context of the Job: `Work::context()`, a durable of version 3 named `runner_jobs_trigger_v3_{runner_type}` beside the version 2 durable of earlier releases, claims of version 3, and child Jobs created with `create.v4` with the keys that `CreateChildInput::context` adds, checked first with the rules and reason codes of jobs. `br-runner-model-calls` 0.3.0 adds `ModelCallContext::with_context_labels`, which never replaces a label of the host. The other crates of the workspace keep their released dependencies until their own release moves them, so `Cargo.lock` holds `contract-jobs` 0.8.0 and 0.10.0. See the changelog of each crate.
 
 - The pin-only minor `br-runner-toolkit` 0.4.0 takes `br-agentic-contract` 0.4.0, `br-runner-jobs-client` 0.2.0 and, for its tests, `br-runner-jobs` 0.6.0, `br-llm-clients-core` 0.6.0 and `br-llm-messages` 2.2.0 by release tag. The wiring example stays on its released dependencies, so the root `[patch]` no longer maps `br-runner-toolkit` and `Cargo.lock` holds two lines of it. See the changelog of the crate.
