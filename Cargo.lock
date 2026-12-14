@@ -226,6 +226,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "br-agentic-contract"
+version = "0.5.0"
+source = "git+https://github.com/BotResources/br-llm-graph-rs?tag=br-agentic-contract%2Fv0.5.0#52fcf9c67e3f7017e4ac72f1862c7b02885a634c"
+dependencies = [
+ "br-graph-contract",
+ "br-llm-clients-core 0.7.0",
+ "br-llm-messages 2.2.0",
+ "thiserror",
+ "uuid",
+]
+
+[[package]]
 name = "br-agentic-harness"
 version = "0.2.0"
 source = "git+https://github.com/BotResources/br-llm-graph-rs?tag=br-agentic-harness%2Fv0.2.0#ff67bb784e6a907f3962f064a81d349b281422e1"
@@ -258,6 +270,18 @@ source = "git+https://github.com/BotResources/br-llm-graph-rs?tag=br-agentic-har
 dependencies = [
  "br-agentic-contract 0.4.0",
  "br-llm-clients-core 0.6.0",
+ "br-llm-messages 2.2.0",
+ "sha2 0.10.9",
+ "thiserror",
+]
+
+[[package]]
+name = "br-agentic-harness-contract"
+version = "0.4.0"
+source = "git+https://github.com/BotResources/br-llm-graph-rs?tag=br-agentic-harness-contract%2Fv0.4.0#724691bf0546cdd66dfa60d8db171e8d0fbc2c5f"
+dependencies = [
+ "br-agentic-contract 0.5.0",
+ "br-llm-clients-core 0.7.0",
  "br-llm-messages 2.2.0",
  "sha2 0.10.9",
  "thiserror",
@@ -372,12 +396,12 @@ dependencies = [
 
 [[package]]
 name = "br-llm-clients-common-call"
-version = "0.4.0"
-source = "git+https://github.com/BotResources/br-llm-clients-rs?tag=br-llm-clients-common-call%2Fv0.4.0#dde2caa0b38b6b172ce70d9fd40d6e1478048a2b"
+version = "0.5.0"
+source = "git+https://github.com/BotResources/br-llm-clients-rs?tag=br-llm-clients-common-call%2Fv0.5.0#a3960eb124959d9464436a0859dd10982b224617"
 dependencies = [
  "br-llm-clients-common-http",
  "br-llm-clients-common-sse",
- "br-llm-clients-core 0.6.0",
+ "br-llm-clients-core 0.7.0",
  "br-llm-messages 2.2.0",
  "serde_json",
  "thiserror",
@@ -432,6 +456,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "br-llm-clients-core"
+version = "0.7.0"
+source = "git+https://github.com/BotResources/br-llm-clients-rs?tag=br-llm-clients-core%2Fv0.7.0#1ae27584f4321a6c20a091f94f42b8a6ba1041a1"
+dependencies = [
+ "br-llm-messages 2.2.0",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "uuid",
+]
+
+[[package]]
 name = "br-llm-messages"
 version = "2.1.0"
 source = "git+https://github.com/BotResources/br-llm-messages-rs?tag=br-llm-messages%2Fv2.1.0#639e011b5b925a86195a69dc52fe1f07e50da154"
@@ -457,7 +493,7 @@ version = "0.5.0"
 dependencies = [
  "br-core-auth",
  "br-graph-contract",
- "br-runner-jobs-client 0.3.0 (git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs-client%2Fv0.3.0)",
+ "br-runner-jobs-client 0.3.0",
  "futures",
  "serde",
  "serde_json",
@@ -474,7 +510,7 @@ dependencies = [
  "br-graph-contract",
  "br-llm-clients-core 0.6.0",
  "br-llm-messages 2.2.0",
- "br-runner-jobs-client 0.3.0 (git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs-client%2Fv0.3.0)",
+ "br-runner-jobs-client 0.3.0",
  "futures",
  "serde_json",
  "thiserror",
@@ -526,7 +562,7 @@ dependencies = [
  "br-agentic-harness-contract 0.3.0",
  "br-core-auth",
  "br-llm-messages 2.2.0",
- "br-runner-jobs-client 0.3.0 (git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs-client%2Fv0.3.0)",
+ "br-runner-jobs-client 0.3.0",
  "chrono",
  "contract-jobs 0.10.0",
  "futures",
@@ -544,7 +580,7 @@ dependencies = [
  "br-agentic-contract 0.4.0",
  "br-agentic-harness-contract 0.3.0",
  "br-llm-messages 2.2.0",
- "br-runner-jobs-client 0.3.0 (git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs-client%2Fv0.3.0)",
+ "br-runner-jobs-client 0.3.0",
  "futures",
  "uuid",
 ]
@@ -562,28 +598,6 @@ dependencies = [
  "br-util-nats-fabric",
  "chrono",
  "contract-jobs 0.8.0",
- "futures",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "tokio-util",
- "uuid",
-]
-
-[[package]]
-name = "br-runner-jobs-client"
-version = "0.3.0"
-dependencies = [
- "async-nats",
- "br-agentic-contract 0.4.0",
- "br-core-auth",
- "br-core-kernel",
- "br-runner-connection",
- "br-runner-jobs-client 0.3.0",
- "br-util-nats-fabric",
- "chrono",
- "contract-jobs 0.10.0",
  "futures",
  "serde",
  "serde_json",
@@ -616,14 +630,36 @@ dependencies = [
 ]
 
 [[package]]
+name = "br-runner-jobs-client"
+version = "0.4.0"
+dependencies = [
+ "async-nats",
+ "br-agentic-contract 0.5.0",
+ "br-core-auth",
+ "br-core-kernel",
+ "br-runner-connection",
+ "br-runner-jobs-client 0.4.0",
+ "br-util-nats-fabric",
+ "chrono",
+ "contract-jobs 0.10.0",
+ "futures",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tokio-util",
+ "uuid",
+]
+
+[[package]]
 name = "br-runner-model-calls"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "async-nats",
  "br-core-kernel",
  "br-llm-clients-common-call",
  "br-llm-clients-common-http",
- "br-llm-clients-core 0.6.0",
+ "br-llm-clients-core 0.7.0",
  "br-llm-messages 2.2.0",
  "br-util-nats-fabric",
  "chrono",
@@ -640,8 +676,34 @@ dependencies = [
 [[package]]
 name = "br-runner-sandbox"
 version = "0.2.0"
+source = "git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-sandbox%2Fv0.2.0#74908ca39f7b9c4fdbad15ac262b5ef0dc8ea1a6"
 dependencies = [
  "br-agentic-harness-contract 0.3.0",
+ "bytes",
+ "chrono",
+ "futures",
+ "k8s-openapi",
+ "kube",
+ "object_store",
+ "reqwest",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tar",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+ "zstd",
+]
+
+[[package]]
+name = "br-runner-sandbox"
+version = "0.3.0"
+dependencies = [
+ "br-agentic-harness-contract 0.4.0",
  "bytes",
  "chrono",
  "futures",
@@ -688,17 +750,17 @@ dependencies = [
 
 [[package]]
 name = "br-runner-threads"
-version = "0.9.0"
+version = "0.10.0"
 dependencies = [
  "async-nats",
- "br-agentic-contract 0.4.0",
- "br-agentic-harness-contract 0.3.0",
+ "br-agentic-contract 0.5.0",
+ "br-agentic-harness-contract 0.4.0",
  "br-core-events",
  "br-core-integration",
  "br-core-kernel",
  "br-llm-messages 2.2.0",
  "br-runner-connection",
- "br-runner-threads 0.9.0",
+ "br-runner-threads 0.10.0",
  "br-util-nats-fabric",
  "chrono",
  "contract-threads 0.10.1",
@@ -745,7 +807,7 @@ dependencies = [
  "br-llm-messages 2.2.0",
  "br-runner-connection",
  "br-runner-jobs 0.7.0 (git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs%2Fv0.7.0)",
- "br-runner-jobs-client 0.3.0 (git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs-client%2Fv0.3.0)",
+ "br-runner-jobs-client 0.3.0",
  "br-runner-toolkit 0.5.0",
  "br-util-nats-fabric",
  "chrono",
@@ -786,7 +848,7 @@ name = "br-sandbox-keeper"
 version = "0.3.0"
 dependencies = [
  "br-agentic-harness-contract 0.3.0",
- "br-runner-sandbox",
+ "br-runner-sandbox 0.2.0",
  "bytes",
  "futures",
  "http",
@@ -2710,7 +2772,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "969cde0349344dbbf58b5f9badbfb8f806db13969364eb8007c057ef687007d9"
 dependencies = [
  "annotate-snippets",
- "base64 0.22.1",
+ "base64 0.23.1",
  "encoding_rs_io",
  "granit-parser",
  "nohash-hasher",

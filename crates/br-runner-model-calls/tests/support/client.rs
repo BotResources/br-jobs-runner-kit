@@ -48,6 +48,11 @@ impl Dialect for Replay {
         value["error"]["type"].as_str().map(str::to_owned)
     }
 
+    fn error_message(&self, body: &str) -> Option<String> {
+        let value: Value = serde_json::from_str(body).ok()?;
+        value["error"]["message"].as_str().map(str::to_owned)
+    }
+
     fn refine_error(&self, _info: &ErrorInfo) -> Option<ClientError> {
         None
     }

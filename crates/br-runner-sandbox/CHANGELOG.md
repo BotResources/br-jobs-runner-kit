@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+The adapter of the sandbox port follows `br-agentic-harness-contract` 0.4, which follows `br-agentic-contract` 0.5 and `br-llm-clients-core` 0.7. No code change.
+
+### Changed
+
+- Breaking: the dependency on `br-agentic-harness-contract` is 0.4.0 (was 0.3.0). The port, its values and the error of the port are those of that version, so a runner that gives the adapter to a harness on `br-agentic-harness-contract` 0.3 no longer compiles: two versions give two copies of these types. `tests/contract_pin.rs` checks the pin and that the dependency graph holds one copy of `br-agentic-harness-contract` 0.4.0, `br-agentic-contract` 0.5.0 and `br-llm-clients-core` 0.7.0.
+
 ## 0.2.0
 
 The adapter of the sandbox port meets the port as `br-agentic-harness-contract` 0.3.0 states it. No change of the public surface of this crate.

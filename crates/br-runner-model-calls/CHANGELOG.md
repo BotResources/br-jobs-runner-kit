@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0
+
+The envelope follows `br-llm-clients-core` 0.7 and `br-llm-clients-common-call` 0.5. No change of the source: the envelope gives the outcome of the wrapped client unchanged, and the record has the same fields.
+
+### Changed
+
+- Breaking: the dependencies are `br-llm-clients-core` 0.7.0 (was 0.6.0, the tag that `br-agentic-nodes` 0.6 uses) and `br-llm-clients-common-call` 0.5.0 (was 0.4.0). A host that wraps a client of `br-llm-clients-common-call` 0.4, or gives the envelope to a node on `br-llm-clients-core` 0.6, no longer compiles: two versions give two copies of these types. A `ClientError` of core 0.7 that carries the provider's `detail` passes through the envelope unchanged.
+
+### Added
+
+- Test `tests/dependency_pin.rs`: the manifest pins core 0.7.0 on the tag of the nodes and common-call 0.5.0, and the dependency graph holds one copy of each.
+- Test `a_refusal_keeps_the_text_of_the_provider_through_the_envelope` in `tests/envelope.rs`: a call refused with 429 gives, through the envelope, the outcome of the wrapped client alone, a `RateLimited` whose `detail` is the provider's message. The replay dialect of the tests reads that message (`Dialect::error_message`).
+- The README names `br-llm-clients-common-call` 0.5 as the call loop of the tests (it named 0.3).
+
 ## 0.3.0
 
 The entries of the context of a Job as labels of the records.

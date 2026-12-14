@@ -7,7 +7,7 @@ use std::sync::Arc;
 use std::task::{Context, Poll};
 use std::time::{Duration, Instant};
 
-use br_llm_clients_core::Client;
+use br_llm_clients_core::{Client, ClientError};
 use br_llm_messages::Usage;
 use br_runner_model_calls::{ModelCallRecorder, PublishSettings};
 use serde_json::json;
@@ -60,6 +60,40 @@ async fn the_deltas_and_the_outcome_are_those_of_the_wrapped_client_alone() {
     assert_eq!(wrapped.result(), direct.result());
     assert_eq!(wrapped.report().usage(), direct.report().usage());
     assert_eq!(wrapped.report().model(), direct.report().model());
+}
+
+#[tokio::test]
+async fn a_refusal_keeps_the_text_of_the_provider_through_the_envelope() {
+    let body = r#"{"error":{"type":"rate_limit_error","message":"Too many tokens, please wait before trying again."}}"#;
+    let server = TestServer::start(Reply::Status(429, body.to_owned())).await;
+    let recorder = ModelCallRecorder::new(
+        unreachable_fabric().await,
+        TestCommand::new(),
+        slow_settings(),
+    );
+
+    let direct = test_client(&server.url())
+        .call(&request(), &mut Collecting::default())
+        .await;
+    let metered = recorder.wrap(Arc::new(test_client(&server.url())), context());
+    let wrapped = metered.call(&request(), &mut Collecting::default()).await;
+
+    assert_eq!(wrapped.result(), direct.result());
+    let error = wrapped.result().expect_err("a refused call");
+    assert!(
+        matches!(
+            error,
+            ClientError::RateLimited { detail: Some(detail), .. }
+                if detail == "Too many tokens, please wait before trying again."
+        ),
+        "{error:?}"
+    );
+    assert!(
+        error
+            .to_string()
+            .ends_with(": Too many tokens, please wait before trying again."),
+        "{error}"
+    );
 }
 
 #[tokio::test]
