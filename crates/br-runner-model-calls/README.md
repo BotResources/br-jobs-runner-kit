@@ -9,10 +9,10 @@ The library is mechanism: it knows no price, no quota and no consuming service. 
 ## Install
 
 ```toml
-br-runner-model-calls = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-model-calls", tag = "br-runner-model-calls/v0.3.0", version = "0.3.0" }
+br-runner-model-calls = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-model-calls", tag = "br-runner-model-calls/v0.4.0", version = "0.4.0" }
 ```
 
-It builds on `br-llm-clients-core` 0.6.0 (tag `br-llm-clients-core/v0.6.0`, the tag of the rest of the kit) and `br-llm-clients-common-call` 0.4, which gives the `ObservedClient`, `RawUsageCell` and `CallEndpoint` that this crate re-exports. The bus is reached through the `Fabric` of `br-util-nats-fabric` 0.1.0 that the host gives.
+It builds on `br-llm-clients-core` 0.7.0 (tag `br-llm-clients-core/v0.7.0`, the tag that `br-agentic-nodes` 0.6 uses, so that a runner holds one copy of the types of core) and `br-llm-clients-common-call` 0.5, which gives the `ObservedClient`, `RawUsageCell` and `CallEndpoint` that this crate re-exports. The bus is reached through the `Fabric` of `br-util-nats-fabric` 0.1.0 that the host gives.
 
 ## Quickstart
 
@@ -164,7 +164,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 | `MeteredClient` | The envelope: implements `Client` (not `ObservedClient`, so it is never wrapped twice), `endpoint()`. Mints a UUIDv7 call id per call, passes every delta through unchanged, returns the outcome unchanged, never waits for the bus. |
 | `ModelCallRecord` | Call id; job, run, attempt, initial job, user, labels; endpoint (provider, dialect, region, base URL); requested and answered model; raw usage and common `Usage`; `service_tier`, `inference_geo`, `speed` (top-level text members of the raw usage) and `provider_cost` (top-level number `cost`); `started_at` (UTC), duration, time to first token; success and abandoned flags. No serialization: the host's payload is what goes on the bus. |
 | `SettingsError` | The only error type. |
-| `ObservedClient`, `RawUsageCell`, `CallEndpoint` | Re-exported from `br-llm-clients-common-call` 0.4. |
+| `ObservedClient`, `RawUsageCell`, `CallEndpoint` | Re-exported from `br-llm-clients-common-call` 0.5. |
 
 ## Rules
 
@@ -175,4 +175,4 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Tests
 
-`cargo test -p br-runner-model-calls` runs the envelope tests with no bus. The tests against a real JetStream need a `nats-server` binary (`NATS_SERVER_BIN` to point at one): `cargo test -p br-runner-model-calls -- --ignored --test-threads=1`. The model client of the tests runs the call loop of `br-llm-clients-common-call` 0.3 (`run_observed`) against a local HTTP server that replays recorded streams.
+`cargo test -p br-runner-model-calls` runs the envelope tests with no bus. The tests against a real JetStream need a `nats-server` binary (`NATS_SERVER_BIN` to point at one): `cargo test -p br-runner-model-calls -- --ignored --test-threads=1`. The model client of the tests runs the call loop of `br-llm-clients-common-call` 0.5 (`run_observed`) against a local HTTP server that replays recorded streams.

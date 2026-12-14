@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0
+
+The library follows `br-agentic-contract` 0.5, which follows `br-llm-clients-core` 0.7. No code change.
+
+### Changed
+
+- Breaking: the dependency on `br-agentic-contract` is 0.5.0 (was 0.4.0). The error of a port (`PortError`) and the future that the book lookup gives (`PortFuture`) are those of that version, so a book lookup or an adapter library written against `br-agentic-contract` 0.4 no longer compiles with this crate: two versions give two copies of the error of a port. `contract-jobs` stays 0.10.0. `tests/contract_pin.rs` checks the pin and that the dependency graph holds one copy of `br-agentic-contract` 0.5.0 and of `br-llm-clients-core` 0.7.0.
+
 ## 0.3.0
 
 The work of version 3 of the jobs service, which carries the context of the Job, and the create of a child Job with a context. Built on `contract-jobs` 0.10.0 (jobs 0.11). Deploy jobs 0.11 first.

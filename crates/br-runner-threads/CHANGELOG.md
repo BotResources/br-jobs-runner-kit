@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0
+
+The library follows `br-agentic-contract` 0.5 and `br-agentic-harness-contract` 0.4, which follow `br-llm-clients-core` 0.7. No code change.
+
+### Changed
+
+- Breaking: the dependencies are `br-agentic-contract` 0.5.0 (was 0.4.0) and `br-agentic-harness-contract` 0.4.0 (was 0.3.0). The ports that the crate adapts, the stream sink of a response and the error of the port are those of these versions. A runner that gives the adapters of this crate to a node or a harness on `br-agentic-contract` 0.4 no longer compiles: two versions give two copies of these types. `br-llm-messages` 2.2.0 and `contract-threads` 0.10.1 are unchanged. The pin test `tests/harness_contract_pin.rs` follows the new versions and also checks that the dependency graph holds one copy of `br-llm-clients-core` 0.7.0.
+
 ## 0.9.0
 
 A Compaction entry of `br-llm-messages` 2.2 goes through the adapter of the thread access as any other entry. No change of the public surface of this crate.

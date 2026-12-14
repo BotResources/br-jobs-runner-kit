@@ -13,6 +13,7 @@ headings and is released under the tag `{library}/v{version}`.
 
 ### Changed
 
+- `br-runner-jobs-client` 0.4.0, `br-runner-threads` 0.10.0, `br-runner-sandbox` 0.3.0 and `br-runner-model-calls` 0.4.0 follow the releases that carry the exact text of the provider in an error of an LLM client: `br-llm-clients-core` 0.7.0, `br-llm-clients-common-call` 0.5.0, `br-agentic-contract` 0.5.0 and `br-agentic-harness-contract` 0.4.0, by release tag. No source change in these four crates. The other crates of the workspace keep their released dependencies until their own release moves them, so `Cargo.lock` adds these four releases beside the versions that the other crates keep, and holds `br-runner-sandbox` 0.2.0 from its tag for `br-sandbox-keeper`. The root `[patch]` no longer maps `br-runner-sandbox`: the path crate is 0.3.0 and the workspace pin stays 0.2.0. See the changelog of each crate.
 - `br-runner-toolkit` 0.5.0 builds on `br-runner-jobs-client` 0.3.0 and `br-runner-jobs` 0.7.0: `RunContext::context` gives the context of the Job of the run, and a runner reads the triggers of version 3 only. See its changelog.
 - `br-runner-jobs` 0.7.0, `br-runner-as-node` 0.5.0 and `br-runner-as-tool` 0.5.0 build on `br-runner-jobs-client` 0.3.0: `JobSpec::with_context` and `RunnerTool::context` give the keys that a child Job adds to its context. See the changelog of each crate.
 - `Cargo.lock`: `serde_json` 1.0.157 and `serde` 1.0.230, for the advisories RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659 and the yanked `serde` 1.0.229.
