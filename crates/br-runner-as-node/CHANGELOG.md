@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0
+
+The library builds on `br-runner-jobs-client` 0.4.0, which follows `br-agentic-contract` 0.5 and `br-llm-clients-core` 0.7. No source change in this crate.
+
+### Changed
+
+- Breaking: the dependency on `br-runner-jobs-client` is 0.4.0 (per-crate pin, also in the dev-dependencies). The types of `br-runner-jobs-client` that the node names (the runner type, the caller handle, the content and the context of a child Job) are those of 0.4.0, so a runner on `br-runner-jobs-client` 0.3 no longer compiles with this crate: two versions give two copies of these types. `tests/contract_pin.rs` checks the pin by tag and that the dependency graph holds one copy of `br-agentic-contract` 0.5.0, `br-llm-clients-core` 0.7.0 and `br-runner-jobs-client` 0.4.0.
+
 ## 0.5.0
 
 A child Job made by the node can add keys to the context it inherits.

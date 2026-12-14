@@ -489,11 +489,11 @@ dependencies = [
 
 [[package]]
 name = "br-runner-as-node"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
  "br-core-auth",
  "br-graph-contract",
- "br-runner-jobs-client 0.3.0",
+ "br-runner-jobs-client 0.4.0 (git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs-client%2Fv0.4.0)",
  "futures",
  "serde",
  "serde_json",
@@ -504,13 +504,13 @@ dependencies = [
 
 [[package]]
 name = "br-runner-as-tool"
-version = "0.5.0"
+version = "0.6.0"
 dependencies = [
- "br-agentic-contract 0.4.0",
+ "br-agentic-contract 0.5.0",
  "br-graph-contract",
- "br-llm-clients-core 0.6.0",
+ "br-llm-clients-core 0.7.0",
  "br-llm-messages 2.2.0",
- "br-runner-jobs-client 0.3.0",
+ "br-runner-jobs-client 0.4.0 (git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs-client%2Fv0.4.0)",
  "futures",
  "serde_json",
  "thiserror",
@@ -557,24 +557,6 @@ dependencies = [
 [[package]]
 name = "br-runner-jobs"
 version = "0.7.0"
-dependencies = [
- "br-agentic-contract 0.4.0",
- "br-agentic-harness-contract 0.3.0",
- "br-core-auth",
- "br-llm-messages 2.2.0",
- "br-runner-jobs-client 0.3.0",
- "chrono",
- "contract-jobs 0.10.0",
- "futures",
- "serde",
- "serde_json",
- "tokio",
- "uuid",
-]
-
-[[package]]
-name = "br-runner-jobs"
-version = "0.7.0"
 source = "git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs%2Fv0.7.0#91046f9b2f45ff4fa7d44a70196a8f8187b17e32"
 dependencies = [
  "br-agentic-contract 0.4.0",
@@ -582,6 +564,24 @@ dependencies = [
  "br-llm-messages 2.2.0",
  "br-runner-jobs-client 0.3.0",
  "futures",
+ "uuid",
+]
+
+[[package]]
+name = "br-runner-jobs"
+version = "0.8.0"
+dependencies = [
+ "br-agentic-contract 0.5.0",
+ "br-agentic-harness-contract 0.4.0",
+ "br-core-auth",
+ "br-llm-messages 2.2.0",
+ "br-runner-jobs-client 0.4.0 (git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs-client%2Fv0.4.0)",
+ "chrono",
+ "contract-jobs 0.10.0",
+ "futures",
+ "serde",
+ "serde_json",
+ "tokio",
  "uuid",
 ]
 
@@ -639,6 +639,28 @@ dependencies = [
  "br-core-kernel",
  "br-runner-connection",
  "br-runner-jobs-client 0.4.0",
+ "br-util-nats-fabric",
+ "chrono",
+ "contract-jobs 0.10.0",
+ "futures",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tokio-util",
+ "uuid",
+]
+
+[[package]]
+name = "br-runner-jobs-client"
+version = "0.4.0"
+source = "git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs-client%2Fv0.4.0#0705e0ea1e51b27df1d7c49062dae455a87e6bc8"
+dependencies = [
+ "async-nats",
+ "br-agentic-contract 0.5.0",
+ "br-core-auth",
+ "br-core-kernel",
+ "br-runner-connection",
  "br-util-nats-fabric",
  "chrono",
  "contract-jobs 0.10.0",
@@ -806,7 +828,7 @@ dependencies = [
  "br-llm-clients-core 0.6.0",
  "br-llm-messages 2.2.0",
  "br-runner-connection",
- "br-runner-jobs 0.7.0 (git+https://github.com/BotResources/br-jobs-runner-kit?tag=br-runner-jobs%2Fv0.7.0)",
+ "br-runner-jobs 0.7.0",
  "br-runner-jobs-client 0.3.0",
  "br-runner-toolkit 0.5.0",
  "br-util-nats-fabric",

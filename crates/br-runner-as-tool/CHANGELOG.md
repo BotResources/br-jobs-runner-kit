@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0
+
+The library builds on `br-runner-jobs-client` 0.4.0, `br-agentic-contract` 0.5.0 and `br-llm-clients-core` 0.7.0. No source change in this crate.
+
+### Changed
+
+- Breaking: the dependencies are `br-runner-jobs-client` 0.4.0 (also in the dev-dependencies), `br-agentic-contract` 0.5.0 and `br-llm-clients-core` 0.7.0 (per-crate pins). The caller handle, the `Tool`, the `ToolSpec` and the argument schema are those of these versions, so a runner that gives a caller handle of `br-runner-jobs-client` 0.3 or an argument schema of `br-llm-clients-core` 0.6, or that lists the `Tool` for a node on `br-agentic-contract` 0.4, no longer compiles: two versions give two copies of these types. `tests/dependencies.rs` checks the three pins by tag and version, that the dependency graph holds one copy of each at that version, and that it holds no `br-runner-jobs`.
+
 ## 0.5.0
 
 The child Jobs of a tool can add keys to the context they inherit.
