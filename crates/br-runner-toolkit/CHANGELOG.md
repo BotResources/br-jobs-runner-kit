@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0
+
+The library builds on `br-runner-jobs-client` 0.4.0 and `br-agentic-contract` 0.5.0, which follow `br-llm-clients-core` 0.7.0. No change of the public surface of this crate and no source change.
+
+### Changed
+
+- Breaking: the dependencies are `br-runner-jobs-client` 0.4.0 (also in the dev-dependencies) and `br-agentic-contract` 0.5.0 (per-crate pins). The public types that come from `br-runner-jobs-client` (`JobsClient`, `Work`, `BookLookup`, `BookedAgent`, `QueueObserver`) and the error of a port (`PortError`) that the book lookup of `InstanceLookup` gives are those of these versions, so a runner on `br-runner-jobs-client` 0.3 or `br-agentic-contract` 0.4 no longer compiles: two versions give two copies of these types.
+- The dev-dependencies `br-runner-jobs` and `br-llm-clients-core` are 0.8.0 and 0.7.0, so that the tests and examples resolve one copy of each contract. `br-llm-messages` 2.2.0 and `contract-jobs` 0.10.0 do not change.
+- `tests/dependencies.rs` follows the new pins and checks that both sections pin `br-runner-jobs-client` 0.4.0 by tag, that the dependency graph of the crate holds one copy of `br-runner-jobs-client` 0.4.0, `br-agentic-contract` 0.5.0, `br-llm-clients-core` 0.7.0 and `br-runner-jobs` 0.8.0, and that the book lookup of `InstanceLookup` answers with the `PortError` of `br-agentic-contract`.
+
 ## 0.5.0
 
 A run reads the context of its Job.
