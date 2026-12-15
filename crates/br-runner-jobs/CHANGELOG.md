@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0
+
+The adapters meet the ports as `br-agentic-contract` 0.5.0 and `br-agentic-harness-contract` 0.4.0 state them, on `br-runner-jobs-client` 0.4.0: the versions that follow `br-llm-clients-core` 0.7. No source change in this crate.
+
+### Changed
+
+- Breaking: the dependencies are `br-agentic-contract` 0.5.0, `br-agentic-harness-contract` 0.4.0 and `br-runner-jobs-client` 0.4.0 (per-crate pins, also in the dev-dependencies). The ports, the agent book and the errors that the adapters name are those of these versions, so a runner that gives a book lookup of `br-runner-jobs-client` 0.3, or gives the adapters to a node or a harness on the earlier contracts, no longer compiles: two versions give two copies of these types. `tests/harness_contract_pin.rs` follows the new versions and checks that the dependency graph holds one copy of `br-runner-jobs-client` 0.4.0 and of `br-llm-clients-core` 0.7.0.
+
 ## 0.7.0
 
 The adapters build on `br-runner-jobs-client` 0.3.0, which reads the work of version 3 of jobs and its context. No change of the public surface of this crate.
