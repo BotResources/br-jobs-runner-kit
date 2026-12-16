@@ -6,9 +6,9 @@ mod lock_closure;
 
 /// (package, version) of the dependencies that the intent of 0.6 names.
 const PINS: &[(&str, &str)] = &[
-    ("br-agentic-contract", "0.5.0"),
-    ("br-llm-clients-core", "0.7.0"),
-    ("br-runner-jobs-client", "0.4.0"),
+    ("br-agentic-contract", "0.5.1"),
+    ("br-llm-clients-core", "0.8.0"),
+    ("br-runner-jobs-client", "0.4.1"),
 ];
 
 fn dependency_names() -> Vec<String> {

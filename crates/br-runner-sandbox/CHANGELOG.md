@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1
+
+Patch of the line 0.3. It follows `br-llm-clients-core` 0.8. No code change.
+
+### Changed
+
+- Depends on `br-agentic-harness-contract` 0.4.1, pinned by its git tag. An importer that names a type of this library moves its own pin to the same tag with this version: two versions of one library give two copies of its types.
+
 ## 0.3.0
 
 The adapter of the sandbox port follows `br-agentic-harness-contract` 0.4, which follows `br-agentic-contract` 0.5 and `br-llm-clients-core` 0.7. No code change.

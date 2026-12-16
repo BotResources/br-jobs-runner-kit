@@ -7,9 +7,9 @@ const MANIFEST: &str = include_str!("../Cargo.toml");
 const LOCK: &str = include_str!("../../../Cargo.lock");
 
 const CONTRACT: &str = "br-agentic-harness-contract";
-const CONTRACT_VERSION: &str = "0.4.0";
+const CONTRACT_VERSION: &str = "0.4.1";
 const AGENTIC: &str = "br-agentic-contract";
-const AGENTIC_VERSION: &str = "0.5.0";
+const AGENTIC_VERSION: &str = "0.5.1";
 const GRAPH_GIT_URL: &str = "git+https://github.com/BotResources/br-llm-graph-rs?tag=";
 
 fn lock_entries(name: &str) -> Vec<&'static str> {
@@ -112,5 +112,5 @@ fn the_dependency_graph_of_the_crate_holds_one_copy_of_the_core_0_7_0() {
     let closure = closure_of_the_crate();
     let copies = lock_closure::copies(&closure, "br-llm-clients-core");
     assert_eq!(copies.len(), 1, "{copies:?}");
-    assert_eq!(copies[0].version, "0.7.0");
+    assert_eq!(copies[0].version, "0.8.0");
 }

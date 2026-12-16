@@ -1,13 +1,13 @@
 [package]
 name = "br-runner-sandbox"
-version = "0.3.0"
+version = "0.3.1"
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "The adapter of the sandbox port of br-agentic-harness-contract: a pod of a pool of warm pods, a save and a restore of the work folder between turns, and the seed of the box"
 
 [dependencies]
-br-agentic-harness-contract = { git = "https://github.com/BotResources/br-llm-graph-rs", package = "br-agentic-harness-contract", tag = "br-agentic-harness-contract/v0.4.0", version = "0.4.0" }
+br-agentic-harness-contract = { git = "https://github.com/BotResources/br-llm-graph-rs", package = "br-agentic-harness-contract", tag = "br-agentic-harness-contract/v0.4.1", version = "0.4.1" }
 bytes.workspace = true
 chrono.workspace = true
 futures.workspace = true

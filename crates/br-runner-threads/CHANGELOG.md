@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.1
+
+Patch of the line 0.10. It follows `br-llm-clients-core` 0.8. No code change.
+
+### Changed
+
+- Depends on `br-agentic-contract` 0.5.1 and `br-agentic-harness-contract` 0.4.1, each pinned by its git tag. An importer that names a type of these libraries moves its own pins to the same tags with this version: two versions of one library give two copies of its types.
+
 ## 0.10.0
 
 The library follows `br-agentic-contract` 0.5 and `br-agentic-harness-contract` 0.4, which follow `br-llm-clients-core` 0.7. No code change.

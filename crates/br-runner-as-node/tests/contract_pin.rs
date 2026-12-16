@@ -12,9 +12,9 @@ fn the_manifest_pins_the_jobs_client_0_4_0_by_tag_in_both_sections() {
         .collect();
     assert_eq!(lines.len(), 2, "{lines:?}");
     for line in lines {
-        assert!(line.contains("version = \"0.4.0\""), "{line}");
+        assert!(line.contains("version = \"0.4.1\""), "{line}");
         assert!(
-            line.contains("tag = \"br-runner-jobs-client/v0.4.0\""),
+            line.contains("tag = \"br-runner-jobs-client/v0.4.1\""),
             "{line}"
         );
     }
@@ -24,10 +24,10 @@ fn the_manifest_pins_the_jobs_client_0_4_0_by_tag_in_both_sections() {
 fn the_dependency_graph_of_the_crate_holds_one_copy_of_each_contract_of_the_wave() {
     let closure = lock_closure::closure(LOCK, env!("CARGO_PKG_NAME"), env!("CARGO_PKG_VERSION"));
     for (package, version) in [
-        ("br-agentic-contract", "0.5.0"),
-        ("br-llm-clients-core", "0.7.0"),
+        ("br-agentic-contract", "0.5.1"),
+        ("br-llm-clients-core", "0.8.0"),
         ("br-llm-messages", "2.2.0"),
-        ("br-runner-jobs-client", "0.4.0"),
+        ("br-runner-jobs-client", "0.4.1"),
     ] {
         let copies = lock_closure::copies(&closure, package);
         assert_eq!(copies.len(), 1, "{package}: {copies:?}");
