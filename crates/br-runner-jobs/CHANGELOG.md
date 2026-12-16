@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.1
+
+Patch of the line 0.8. It follows `br-llm-clients-core` 0.8. No code change.
+
+### Changed
+
+- Depends on `br-agentic-contract` 0.5.1, `br-agentic-harness-contract` 0.4.1 and `br-runner-jobs-client` 0.4.1, each pinned by its git tag. An importer that names a type of these libraries moves its own pins to the same tags with this version: two versions of one library give two copies of its types.
+
 ## 0.8.0
 
 The adapters meet the ports as `br-agentic-contract` 0.5.0 and `br-agentic-harness-contract` 0.4.0 state them, on `br-runner-jobs-client` 0.4.0: the versions that follow `br-llm-clients-core` 0.7. No source change in this crate.

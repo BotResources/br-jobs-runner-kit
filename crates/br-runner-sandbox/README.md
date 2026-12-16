@@ -5,11 +5,11 @@ The adapter library of the sandbox port of `br-agentic-harness-contract`: a pod 
 ## Install
 
 ```toml
-br-runner-sandbox = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-sandbox", tag = "br-runner-sandbox/v0.3.0", version = "0.3.0" }
-br-agentic-harness-contract = { git = "https://github.com/BotResources/br-llm-graph-rs", package = "br-agentic-harness-contract", tag = "br-agentic-harness-contract/v0.4.0", version = "0.4.0" }
+br-runner-sandbox = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-sandbox", tag = "br-runner-sandbox/v0.3.1", version = "0.3.1" }
+br-agentic-harness-contract = { git = "https://github.com/BotResources/br-llm-graph-rs", package = "br-agentic-harness-contract", tag = "br-agentic-harness-contract/v0.4.1", version = "0.4.1" }
 ```
 
-A crate that names the types of a sibling in its public API must reach that sibling through the same git url and the same tag string, or the types are two copies: the pin of `br-agentic-harness-contract` above is the one this crate is built with. The crate does not compile against a version of the contract below 0.2.0. It is built with 0.4.0, which follows `br-agentic-contract` 0.5 and `br-llm-clients-core` 0.7: a runner that gives the adapter to a harness on `br-agentic-harness-contract` 0.3 does not compile, as two versions give two copies of the port.
+A crate that names the types of a sibling in its public API must reach that sibling through the same git url and the same tag string, or the types are two copies: the pin of `br-agentic-harness-contract` above is the one this crate is built with. The crate does not compile against a version of the contract below 0.2.0. It is built with 0.4.1, which follows `br-agentic-contract` 0.5.1 and `br-llm-clients-core` 0.8: a runner that gives the adapter to a harness on `br-agentic-harness-contract` 0.3 does not compile, as two versions give two copies of the port.
 
 ## Public surface
 

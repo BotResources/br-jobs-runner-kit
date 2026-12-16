@@ -7,9 +7,9 @@ const MANIFEST: &str = include_str!("../Cargo.toml");
 const LOCK: &str = include_str!("../../../Cargo.lock");
 
 const CONTRACT: &str = "br-agentic-harness-contract";
-const CONTRACT_VERSION: &str = "0.4.0";
+const CONTRACT_VERSION: &str = "0.4.1";
 const AGENTIC: &str = "br-agentic-contract";
-const AGENTIC_VERSION: &str = "0.5.0";
+const AGENTIC_VERSION: &str = "0.5.1";
 const GRAPH_GIT_URL: &str = "git+https://github.com/BotResources/br-llm-graph-rs?tag=";
 
 fn lock_entries(name: &str) -> Vec<&'static str> {
@@ -110,8 +110,8 @@ fn the_harness_contract_and_the_agentic_contract_come_from_the_same_git_url() {
 /// (package, version) of the jobs client and of the LLM clients core that the
 /// moved contracts follow: one copy of each in the graph of the crate.
 const FOLLOWED: &[(&str, &str)] = &[
-    ("br-runner-jobs-client", "0.4.0"),
-    ("br-llm-clients-core", "0.7.0"),
+    ("br-runner-jobs-client", "0.4.1"),
+    ("br-llm-clients-core", "0.8.0"),
 ];
 
 #[test]
@@ -134,9 +134,9 @@ fn the_crate_pins_the_jobs_client_0_4_0_by_tag_in_both_sections() {
     assert_eq!(lines.len(), 2, "{lines:?}");
     for line in lines {
         assert!(
-            line.contains("tag = \"br-runner-jobs-client/v0.4.0\""),
+            line.contains("tag = \"br-runner-jobs-client/v0.4.1\""),
             "{line}"
         );
-        assert!(line.contains("version = \"0.4.0\""), "{line}");
+        assert!(line.contains("version = \"0.4.1\""), "{line}");
     }
 }
