@@ -1,4 +1,4 @@
-//! The library builds on `br-llm-clients-core` 0.7 and
+//! The library builds on `br-llm-clients-core` 0.8 and
 //! `br-llm-clients-common-call` 0.5, on the tag of core that
 //! `br-agentic-nodes` uses, so that a runner holds one copy of the types of
 //! core.
@@ -11,12 +11,12 @@ mod lock_closure;
 
 /// (package, version) of the pins that this release moved.
 const PINS: &[(&str, &str)] = &[
-    ("br-llm-clients-core", "0.7.0"),
-    ("br-llm-clients-common-call", "0.5.0"),
+    ("br-llm-clients-core", "0.8.0"),
+    ("br-llm-clients-common-call", "0.5.1"),
 ];
 
 /// The tag of core that `br-agentic-nodes` 0.6.0 pins.
-const CORE_TAG_OF_THE_NODES: &str = "tag = \"br-llm-clients-core/v0.7.0\"";
+const CORE_TAG_OF_THE_NODES: &str = "tag = \"br-llm-clients-core/v0.8.0\"";
 
 fn pin_line(package: &str) -> &'static str {
     MANIFEST
