@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1
+
+Patch of the line 0.4. It follows `br-llm-clients-core` 0.8. No code change.
+
+### Changed
+
+- Depends on `br-llm-clients-core` 0.8.0 and `br-llm-clients-common-call` 0.5.1, each pinned by its git tag. An importer that names a type of these libraries moves its own pins to the same tags with this version: two versions of one library give two copies of its types.
+
 ## 0.4.0
 
 The envelope follows `br-llm-clients-core` 0.7 and `br-llm-clients-common-call` 0.5. No change of the source: the envelope gives the outcome of the wrapped client unchanged, and the record has the same fields.

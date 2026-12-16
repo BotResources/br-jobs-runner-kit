@@ -9,10 +9,10 @@ The library is mechanism: it knows no price, no quota and no consuming service. 
 ## Install
 
 ```toml
-br-runner-model-calls = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-model-calls", tag = "br-runner-model-calls/v0.4.0", version = "0.4.0" }
+br-runner-model-calls = { git = "https://github.com/BotResources/br-jobs-runner-kit", package = "br-runner-model-calls", tag = "br-runner-model-calls/v0.4.1", version = "0.4.1" }
 ```
 
-It builds on `br-llm-clients-core` 0.7.0 (tag `br-llm-clients-core/v0.7.0`, the tag that `br-agentic-nodes` 0.6 uses, so that a runner holds one copy of the types of core) and `br-llm-clients-common-call` 0.5, which gives the `ObservedClient`, `RawUsageCell` and `CallEndpoint` that this crate re-exports. The bus is reached through the `Fabric` of `br-util-nats-fabric` 0.1.0 that the host gives.
+It builds on `br-llm-clients-core` 0.8.0 (tag `br-llm-clients-core/v0.8.0`, the tag that `br-agentic-nodes` 0.6 uses, so that a runner holds one copy of the types of core) and `br-llm-clients-common-call` 0.5, which gives the `ObservedClient`, `RawUsageCell` and `CallEndpoint` that this crate re-exports. The bus is reached through the `Fabric` of `br-util-nats-fabric` 0.1.0 that the host gives.
 
 ## Quickstart
 
