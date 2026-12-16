@@ -35,7 +35,7 @@ fn given_the_manifest_when_the_normal_dependencies_are_read_then_the_jobs_client
         contract.contains("tag = \"br-agentic-contract/v"),
         "{contract}"
     );
-    assert!(contract.contains("version = \"0.5.0\""), "{contract}");
+    assert!(contract.contains("version = \"0.5.1\""), "{contract}");
 }
 
 #[test]
@@ -48,8 +48,8 @@ fn given_the_manifest_when_the_dev_dependencies_are_read_then_the_adapter_librar
         .find(|line| line.contains("package = \"br-runner-jobs\""))
         .expect("the adapter library");
     assert!(jobs.contains("tag = \"br-runner-jobs/v"), "{jobs}");
-    assert!(jobs.contains("tag = \"br-runner-jobs/v0.8.0\""), "{jobs}");
-    assert!(jobs.contains("version = \"0.8.0\""), "{jobs}");
+    assert!(jobs.contains("tag = \"br-runner-jobs/v0.8.1\""), "{jobs}");
+    assert!(jobs.contains("version = \"0.8.1\""), "{jobs}");
     assert!(dev.contains("features = [\"test-double\"]"));
 }
 
@@ -76,20 +76,20 @@ fn given_the_manifest_when_the_jobs_client_is_read_then_both_sections_pin_0_4_0_
     assert_eq!(lines.len(), 2, "{lines:?}");
     for line in lines {
         assert!(
-            line.contains("tag = \"br-runner-jobs-client/v0.4.0\""),
+            line.contains("tag = \"br-runner-jobs-client/v0.4.1\""),
             "{line}"
         );
-        assert!(line.contains("version = \"0.4.0\""), "{line}");
+        assert!(line.contains("version = \"0.4.1\""), "{line}");
     }
 }
 
 /// (package, version) of the libraries whose types the toolkit names or that
 /// these follow: one copy of each in the dependency graph of the crate.
 const ONE_COPY: &[(&str, &str)] = &[
-    ("br-runner-jobs-client", "0.4.0"),
-    ("br-agentic-contract", "0.5.0"),
-    ("br-llm-clients-core", "0.7.0"),
-    ("br-runner-jobs", "0.8.0"),
+    ("br-runner-jobs-client", "0.4.1"),
+    ("br-agentic-contract", "0.5.1"),
+    ("br-llm-clients-core", "0.8.0"),
+    ("br-runner-jobs", "0.8.1"),
 ];
 
 #[test]
