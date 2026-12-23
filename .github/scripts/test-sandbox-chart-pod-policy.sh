@@ -49,6 +49,9 @@ check_create_is_judged_against_the_pool_and_the_platform_maximum() {
     t "the model refuses a secretKeyRef" test "$(created ex "$NS" '(agent).env += [{"name": "A", "valueFrom": {"secretKeyRef": {"name": "x", "key": "y"}}}]')" = BR_SANDBOX_VOLUME_FORBIDDEN
     t "the model refuses seccomp Unconfined on a container" test "$(created ex "$NS" '(agent).securityContext.seccompProfile = {"type": "Unconfined"}')" = BR_SANDBOX_PRIVILEGE
     t "the model refuses hostUsers true" test "$(created ex "$NS" '.spec.hostUsers = true')" = BR_SANDBOX_USERNS_REQUIRED
+    render nouserns -f "$EXAMPLE" --set user_namespace=false --set runtimeClassName=sandboxed-example
+    t "without the user namespace the pod of the template is admitted" test "$(created nouserns "$NS" '.')" = admit
+    t "without the user namespace the model refuses hostUsers false" test "$(created nouserns "$NS" '.spec.hostUsers = false')" = BR_SANDBOX_USERNS_REQUIRED
     t "the model refuses a seed container without the drop list" test "$(created ex "$NS" 'del(.spec.containers[1].securityContext.capabilities.drop)')" = BR_SANDBOX_CAPABILITY
     t "a pod with another role is refused by the role rule" test "$(created ex "$NS" '.metadata.labels["br.sandbox/role"] = "proxy"')" = BR_SANDBOX_ROLE
     t "the probe pod of the check passes with a pool in its namespace" test "$(verdict ex CREATE pods "$(probe_pod ex "$NS" | jq -c '.')" null "[$(pool_of "$NS")]")" = admit

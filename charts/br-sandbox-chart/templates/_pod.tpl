@@ -30,7 +30,7 @@ br.sandbox/pool-id: {{ .ns.poolId | quote }}
 {{- if and (eq $ns.mode "full") (not $ns.egress) -}}
 {{- $nameservers = $values.network.public_resolvers -}}
 {{- end -}}
-{{- $spec := dict "hostUsers" false "automountServiceAccountToken" false "enableServiceLinks" false "serviceAccountName" "sandbox" "terminationGracePeriodSeconds" ($values.pool.terminationGracePeriodSeconds | int64) "dnsPolicy" "None" "dnsConfig" (dict "nameservers" $nameservers) "securityContext" (dict "seccompProfile" (dict "type" "RuntimeDefault")) -}}
+{{- $spec := dict "hostUsers" (not $values.user_namespace) "automountServiceAccountToken" false "enableServiceLinks" false "serviceAccountName" "sandbox" "terminationGracePeriodSeconds" ($values.pool.terminationGracePeriodSeconds | int64) "dnsPolicy" "None" "dnsConfig" (dict "nameservers" $nameservers) "securityContext" (dict "seccompProfile" (dict "type" "RuntimeDefault")) -}}
 {{- if $values.runtimeClassName -}}
 {{- $_ := set $spec "runtimeClassName" $values.runtimeClassName -}}
 {{- end -}}

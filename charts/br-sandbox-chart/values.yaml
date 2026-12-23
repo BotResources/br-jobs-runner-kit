@@ -30,6 +30,7 @@ tools:
 seed:
   size_limit: 256Mi
 runtimeClassName: ""
+user_namespace: true
 runAsUser: 10001
 runAsGroup: 10001
 restore_timeout_seconds: 30
