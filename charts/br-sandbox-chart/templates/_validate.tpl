@@ -80,6 +80,9 @@
 {{- if hasKey .Values.operator.settings "pools" -}}
 {{- fail "BR_SANDBOX_OPERATOR_SETTING_REMOVED{key=pools}" -}}
 {{- end -}}
+{{- if and (not .Values.user_namespace) (not .Values.runtimeClassName) -}}
+{{- fail "BR_SANDBOX_USER_NAMESPACE_NEEDS_RUNTIME_CLASS{key=runtimeClassName}" -}}
+{{- end -}}
 {{- if not (or .Values.operator.enabled .Values.crds.install (gt (len (.Values.namespaces | default list)) 0)) -}}
 {{- fail "BR_SANDBOX_NOTHING_TO_RENDER" -}}
 {{- end -}}

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Value added: `user_namespace` (default `true`, no change for a release that does not set it). With `false`, a sandbox pod has `hostUsers: true`, the rule `BR_SANDBOX_USERNS_REQUIRED` requires `true`, and an empty `runtimeClassName` stops the render with `BR_SANDBOX_USER_NAMESPACE_NEEDS_RUNTIME_CLASS{key=runtimeClassName}`. It is for a runtime class that cannot start a pod with a user namespace (gVisor, issue google/gvisor#13303, read on 2026-12-23). The user namespace protection is then off and the runtime of the runtime class is the one wall between the pod and the node. The proxy pods keep `hostUsers: false`. Not tested on a cluster.
+
 ## 0.4.0
 
 Breaking minor. The chart has two parts: an operator part, installed once per cluster, and a fence part, applied to each namespace by its name and mode. A pool is a `SandboxPool` resource that the keeper reads; the chart no longer renders a ReplicaSet. Chart 0.4.x needs keeper 0.2.1 or later 0.2.x, and chart 0.3.x needs keeper 0.1.x: keeper 0.2 refuses a document with `pools` at start.

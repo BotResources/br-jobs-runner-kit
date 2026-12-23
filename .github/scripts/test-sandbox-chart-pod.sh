@@ -14,6 +14,10 @@ check_pod_spec_fixed_fields() {
     t "the runtime class stays out of the pod when empty" jqt ex "${SANDBOX_PODS} | all(.spec | has(\"runtimeClassName\") | not)"
     render rc -f "$EXAMPLE" --set runtimeClassName=kata-example
     t "a runtime class value reaches the pod and the policy" jqt rc '([.[] | select(.kind == "ConfigMap" and .metadata.name == "br-sandbox-pod-template") | (.data["pod-template.json"] | fromjson).spec.runtimeClassName] | unique == ["kata-example"]) and ([.[] | select(.kind == "ValidatingAdmissionPolicy") | .spec.validations[].expression | select(test("kata-example"))] | length == 1)'
+    fails_with 'BR_SANDBOX_USER_NAMESPACE_NEEDS_RUNTIME_CLASS{key=runtimeClassName}' -f "$EXAMPLE" --set user_namespace=false
+    render nouserns -f "$EXAMPLE" --set user_namespace=false --set runtimeClassName=sandboxed-example
+    t "without the user namespace every sandbox pod has hostUsers true and the runtime class" jqt nouserns "${SANDBOX_PODS} | all(.spec.hostUsers == true and .spec.runtimeClassName == \"sandboxed-example\")"
+    t "without the user namespace the policy requires hostUsers true and the runtime class" jqt nouserns '[.[] | select(.kind == "ValidatingAdmissionPolicy" and .metadata.name == "br-sandbox-pod") | .spec.validations[] | select(.message | test("^BR_SANDBOX_(USERNS_REQUIRED|TOKEN_OR_RUNTIME):")) | .expression | select(contains("object.spec.hostUsers == true") or contains("sandboxed-example"))] | length == 2'
     render uid -f "$EXAMPLE" --set runAsUser=20000 --set runAsGroup=20001
     t "the user ids are values" jqt uid "${POOL_SPEC} | .spec.containers[0].securityContext | .runAsUser == 20000 and .runAsGroup == 20001"
 }

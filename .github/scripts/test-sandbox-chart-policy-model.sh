@@ -49,7 +49,7 @@ def failing($vap; $r; $params):
   | ($r.op == "CREATE") as $create
   | [
       (if $sandbox | not then "BR_SANDBOX_ROLE" else empty end),
-      (if $sandbox and ($pod.spec.hostUsers != false) then "BR_SANDBOX_USERNS_REQUIRED" else empty end),
+      (if $sandbox and ($pod.spec.hostUsers != (txt($vap; "BR_SANDBOX_USERNS_REQUIRED") | contains("object.spec.hostUsers == true"))) then "BR_SANDBOX_USERNS_REQUIRED" else empty end),
       (if $sandbox and ($pod.spec.automountServiceAccountToken != false) then "BR_SANDBOX_TOKEN_OR_RUNTIME" else empty end),
       (if $sandbox and (($pod.spec.securityContext.seccompProfile.type != "RuntimeDefault") or ($all | any((.securityContext.allowPrivilegeEscalation != false) or (.securityContext.privileged // false) or ((.securityContext.seccompProfile.type // "RuntimeDefault") != "RuntimeDefault")))) then "BR_SANDBOX_PRIVILEGE" else empty end),
       (if $sandbox and ((($pod.spec.volumes // []) | any(has("emptyDir") or has("configMap") | not)) or ($all | any((.env // []) | any(.valueFrom.secretKeyRef != null)))) then "BR_SANDBOX_VOLUME_FORBIDDEN" else empty end),

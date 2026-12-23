@@ -115,6 +115,7 @@
     },
     "seed": {"$ref": "#/definitions/sizeBlock"},
     "runtimeClassName": {"type": "string"},
+    "user_namespace": {"type": "boolean"},
     "runAsUser": {"type": "integer", "minimum": 1},
     "runAsGroup": {"type": "integer", "minimum": 1},
     "restore_timeout_seconds": {"$ref": "#/definitions/positiveInt"},
